@@ -7,7 +7,7 @@
     <link rel="icon" href="Logo Starfighter.jpeg">
 
     <!-- PWA Manifest & Mobile Web App Meta Tags -->
-    <link rel="manifest" href="manifest.json">
+    <link id="pwa-manifest-link" rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#101B32">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1681,9 +1681,92 @@
             modal.classList.remove('flex');
         }
 
+        function generatePngIconDataUrl(size) {
+            return new Promise((resolve) => {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#101B32';
+                ctx.fillRect(0, 0, size, size);
+
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    ctx.drawImage(img, 0, 0, size, size);
+                    resolve(canvas.toDataURL('image/png'));
+                };
+                img.onerror = () => {
+                    // Fallback Starfighter gold ring emblem if JPEG not found
+                    ctx.strokeStyle = '#D4AF37';
+                    ctx.lineWidth = size * 0.06;
+                    ctx.beginPath();
+                    ctx.arc(size / 2, size / 2, size * 0.36, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = `bold ${Math.round(size * 0.14)}px sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('SF', size / 2, size / 2);
+                    resolve(canvas.toDataURL('image/png'));
+                };
+                img.src = 'Logo Starfighter.jpeg';
+            });
+        }
+
+        async function setupDynamicPngIconsAndManifest() {
+            try {
+                const [icon192, icon512] = await Promise.all([
+                    generatePngIconDataUrl(192),
+                    generatePngIconDataUrl(512)
+                ]);
+
+                const appleIcon = document.getElementById('apple-touch-icon');
+                if (appleIcon) appleIcon.href = icon192;
+
+                // Cache PNG icons into Service Worker cache so WebAPK builder can always fetch valid PNGs
+                if ('caches' in window) {
+                    const cache = await caches.open('starfighter-webapk-v3');
+                    const res192 = await fetch(icon192);
+                    const res512 = await fetch(icon512);
+                    await cache.put(new URL('./icon-192.png', window.location.href).href, res192);
+                    await cache.put(new URL('./icon-512.png', window.location.href).href, res512);
+                }
+
+                // Also update manifest dynamically with resolved URLs + PNG data URLs
+                const baseUrl = new URL('./', window.location.href).href;
+                const manifestObj = {
+                    name: 'Laporan Aktiviti Harian Starfighter',
+                    short_name: 'Starfighter',
+                    description: 'Laporan Aktiviti Harian & Kalkulator Pinjaman Hartanah Starfighter',
+                    id: baseUrl,
+                    start_url: baseUrl,
+                    scope: baseUrl,
+                    display: 'standalone',
+                    orientation: 'portrait-primary',
+                    background_color: '#101B32',
+                    theme_color: '#101B32',
+                    icons: [
+                        { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+                        { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                    ]
+                };
+
+                const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestLink = document.getElementById('pwa-manifest-link');
+                if (manifestLink) {
+                    manifestLink.href = URL.createObjectURL(blob);
+                }
+            } catch (e) {}
+        }
+
         function registerServiceWorker() {
             if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
+                navigator.serviceWorker.register('./sw.js').then(() => {
+                    setupDynamicPngIconsAndManifest();
+                }).catch(() => {});
             }
         }
 
