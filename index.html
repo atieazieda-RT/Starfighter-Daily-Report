@@ -2,17 +2,19 @@
 <html lang="ms">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Laporan Aktiviti Harian Starfighter</title>
 
-    <!-- PWA Meta Tags for Android, Chrome, and iOS Safari -->
+    <!-- PWA Meta Tags for Android, Chrome, Edge, and iOS Safari -->
     <meta name="theme-color" content="#101B32">
+    <meta name="application-name" content="Starfighter">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Starfighter">
     <link id="pwa-manifest-link" rel="manifest">
-    <link id="pwa-apple-icon" rel="apple-touch-icon">
+    <link id="pwa-apple-icon" rel="apple-touch-icon" sizes="180x180">
+    <link id="pwa-favicon" rel="icon" type="image/png" sizes="192x192">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -86,11 +88,6 @@
                 margin: 0 !important;
             }
         }
-
-        /* Subtle gold shimmer border */
-        .gold-border-gradient {
-            border-image: linear-gradient(to right, #D4AF37, #F3E5AB, #D4AF37) 1;
-        }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-gold-500 selection:text-navy-900">
@@ -127,15 +124,12 @@
                                 </linearGradient>
                             </defs>
                             <rect width="200" height="200" fill="url(#sfBg)"/>
-                            <!-- Gold Outer Ring -->
                             <circle cx="100" cy="105" r="72" fill="none" stroke="url(#sfGold)" stroke-width="7"/>
-                            <!-- Shooting Stars Arc -->
                             <path d="M 42 132 Q 62 96 90 76" fill="none" stroke="#93C5FD" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
                             <path d="M 45 142 Q 70 116 95 104" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
                             <polygon points="84,54 86,59 91,59 87,62 88,67 84,64 80,67 81,62 77,59 82,59" fill="#F8FAFC"/>
                             <polygon points="75,65 76.5,68.5 80,68.5 77,70.5 78,74 75,72 72,74 73,70.5 70,68.5 73.5,68.5" fill="#E2E8F0"/>
                             <polygon points="67,75 68,77.5 71,77.5 68.5,79 69.5,81.5 67,80 64.5,81.5 65.5,79 63,77.5 66,77.5" fill="#CBD5E1"/>
-                            <!-- Skyscraper Silhouette -->
                             <line x1="100" y1="22" x2="100" y2="52" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
                             <rect x="96" y="52" width="8" height="14" fill="url(#sfSilver)"/>
                             <rect x="91" y="66" width="18" height="68" fill="url(#sfTowerBlue)" stroke="#E2E8F0" stroke-width="1"/>
@@ -155,12 +149,12 @@
                 </div>
             </div>
 
-            <!-- Compact Reset Button -->
+            <!-- Install App & Compact Reset Buttons -->
             <div class="flex items-center gap-2 shrink-0">
-                <button onclick="installPWA()" id="pwa-install-btn" type="button" title="Install Aplikasi Starfighter"
-                    class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-gold-500 hover:bg-gold-400 text-navy-950 transition-colors shadow-sm">
-                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                    <span class="hidden sm:inline">Install App</span>
+                <button onclick="handleInstallClick()" id="pwa-install-btn" type="button" title="Install Aplikasi di Android / iOS"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 hover:bg-gold-400 text-navy-950 transition-colors shadow-sm">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                    <span>Install App</span>
                 </button>
                 <button onclick="openResetModal()" id="header-reset-btn" type="button" title="Reset Borang" aria-label="Reset Borang" class="inline-flex items-center justify-center p-2 rounded-lg text-slate-300 hover:text-white hover:bg-navy-800 transition-colors border border-slate-700/80">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
@@ -910,6 +904,67 @@
         </div>
     </div>
 
+    <!-- PWA Install Guide Modal (Android & iOS Safari) -->
+    <div id="pwa-install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center">
+                        <i data-lucide="smartphone" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base text-navy-900">Install Aplikasi Starfighter</h3>
+                        <p class="text-xs text-slate-500">Pasang di Skrin Utama (Android & iOS)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeInstallModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Direct Android Native Prompt Button (if supported) -->
+            <div id="pwa-native-prompt-box" class="hidden mb-4 p-3.5 rounded-xl bg-gold-50 border border-gold-500/40">
+                <p class="text-xs text-navy-900 font-medium mb-2.5">Peranti anda menyokong pemasangan terus satu klik:</p>
+                <button type="button" onclick="triggerNativeInstall()" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Install Sekarang</span>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs text-slate-700">
+                <!-- iOS Safari Instructions -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="font-display font-bold text-navy-900 text-sm mb-1.5 flex items-center gap-1.5">
+                        <span>🍎 Pengguna iPhone / iPad (Safari)</span>
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1.5 text-slate-600">
+                        <li>Buka laman ini menggunakan pelayar <strong>Safari</strong>.</li>
+                        <li>Tekan ikon <strong>Share</strong> (kotak dengan anak panah ke atas) di bar bawah.</li>
+                        <li>Skrol ke bawah dan pilih <strong>Add to Home Screen</strong>.</li>
+                        <li>Tekan <strong>Add</strong> di penjuru kanan atas.</li>
+                    </ol>
+                </div>
+
+                <!-- Android Chrome Instructions -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="font-display font-bold text-navy-900 text-sm mb-1.5 flex items-center gap-1.5">
+                        <span>🤖 Pengguna Android (Chrome)</span>
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1.5 text-slate-600">
+                        <li>Buka laman ini menggunakan <strong>Google Chrome</strong>.</li>
+                        <li>Tekan ikon <strong>Menu (⋮)</strong> di penjuru kanan atas.</li>
+                        <li>Pilih <strong>Install app</strong> atau <strong>Add to Home screen</strong>.</li>
+                        <li>Tekan <strong>Install</strong> untuk menambah ikon Starfighter.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <button type="button" onclick="closeInstallModal()" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition-colors">
+                Faham, Tutup
+            </button>
+        </div>
+    </div>
+
     <!-- Custom Reset Confirmation Modal (No native alert/confirm) -->
     <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 backdrop-blur-xs p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
@@ -1225,14 +1280,12 @@
                 activitySubEl.classList.add('hidden');
             }
 
-            document.getElementById('pdf-activity-subtitle').textContent = activity;
-
             document.getElementById('pdf-kpi-leads').textContent = reportState.metrics.leads;
             document.getElementById('pdf-kpi-viewing').textContent = reportState.metrics.viewing;
             document.getElementById('pdf-kpi-appointment').textContent = reportState.metrics.appointment;
             document.getElementById('pdf-kpi-booking').textContent = reportState.metrics.booking;
 
-            // 3. Update PDF Table Rows (Includes Platform column & stacked Platform -> Link cell clarity)
+            // 3. Update PDF Table Rows
             const tbody = document.getElementById('pdf-postings-tbody');
             const filledItems = reportState.postings.filter(p => p.title.trim() || (p.platform || '').trim() || p.link.trim());
             document.getElementById('pdf-active-count').textContent = `${filledItems.length} / ${reportState.postings.length} Slot Diisi`;
@@ -1301,7 +1354,6 @@
             const safeDate = formatDateFilename(reportState.date);
             const filename = `Laporan_Aktiviti_Harian_Starfighter_${safeName}_${safeDate}.pdf`;
 
-            // Loading state on button
             const origCardHTML = cardBtn ? cardBtn.innerHTML : '';
             if (cardBtn) {
                 cardBtn.disabled = true;
@@ -1310,7 +1362,7 @@
             }
 
             const opt = {
-                margin:       [10, 10, 10, 10], // mm
+                margin:       [10, 10, 10, 10],
                 filename:     filename,
                 image:        { type: 'jpeg', quality: 0.98 },
                 html2canvas:  { scale: 2, useCORS: true, letterRendering: true, scrollY: 0 },
@@ -1468,16 +1520,6 @@
             applyLogoSource('Logo Starfighter.jpeg');
         }
 
-        function restoreDefaultTemplate() {
-            reportState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-            saveState();
-            syncInputsFromState();
-            renderPostingsForm();
-            updateAllPreviews();
-            closeResetModal();
-            showToast('Contoh Dipulihkan', 'Data contoh asal Atie telah dimuatkan semula.');
-        }
-
         // Bind top form input listeners
         function initEventListeners() {
             document.getElementById('reportDate').addEventListener('input', (e) => {
@@ -1550,7 +1592,6 @@
             document.getElementById('calc-downpayment').value = Math.round(deposit);
         }
 
-        // Malaysian Legal Fee (Solicitors' Remuneration Order 2023)
         function estimateMalaysiaLegalFee(amount) {
             if (amount <= 0) return 0;
             let fee = 0;
@@ -1564,10 +1605,9 @@
             return Math.max(500, fee);
         }
 
-        // Malaysian MOT Stamp Duty (Tiered: 1% first 100k, 2% next 400k, 3% next 500k, 4% > 1M)
         function estimateMalaysiaMOTStampDuty(price, isFirstHome) {
             if (price <= 0) return 0;
-            if (isFirstHome && price <= 500000) return 0; // First-time homebuyer exemption up to RM500k
+            if (isFirstHome && price <= 500000) return 0;
 
             let duty = 0;
             if (price <= 100000) {
@@ -1600,7 +1640,6 @@
             const monthlyRate = (rate / 100) / 12;
             const totalMonths = tenureYears * 12;
 
-            // Standard Reducing Balance Formula: M = P [ r(1+r)^n ] / [ (1+r)^n - 1 ]
             let monthlyPayment = 0;
             if (principal > 0) {
                 const factor = Math.pow(1 + monthlyRate, totalMonths);
@@ -1610,14 +1649,11 @@
             const totalPayable = monthlyPayment * totalMonths;
             const totalInterest = Math.max(0, totalPayable - principal);
 
-            // Minimum Recommended Net Salary based on user's existing commitments & DSR limit
             const minSalary = ((monthlyPayment + commitments) / (dsrLimit / 100));
 
-            // DSR Calculation
             const totalNewCommitment = commitments + monthlyPayment;
             const dsrPercent = netIncome > 0 ? (totalNewCommitment / netIncome) * 100 : 100;
 
-            // Entry Costs (SPA Legal + Loan Legal + MOT Stamp Duty + Loan Agreement Stamp Duty 0.5%)
             const spaLegal = estimateMalaysiaLegalFee(price);
             const loanLegal = estimateMalaysiaLegalFee(principal);
             const totalLegal = spaLegal + loanLegal;
@@ -1627,7 +1663,6 @@
             const totalStamp = motStamp + loanStamp;
             const totalCashRequired = deposit + totalLegal + totalStamp;
 
-            // Update UI Elements
             document.getElementById('calc-loan-amount-badge').textContent = `Jumlah Pinjaman: ${formatMYR(principal)}`;
             document.getElementById('calc-monthly-payment').textContent = formatMYR(monthlyPayment);
             document.getElementById('calc-min-salary').textContent = `${formatMYR(minSalary)} / bln`;
@@ -1636,7 +1671,6 @@
             document.getElementById('calc-res-interest').textContent = formatMYR(totalInterest);
             document.getElementById('calc-res-total').textContent = formatMYR(totalPayable);
 
-            // Update DSR UI
             const badge = document.getElementById('calc-dsr-status-badge');
             const bar = document.getElementById('calc-dsr-bar');
             const advice = document.getElementById('calc-dsr-advice');
@@ -1662,7 +1696,6 @@
 
             document.getElementById('calc-total-commitment').textContent = `${formatMYR(totalNewCommitment)} / bln`;
 
-            // Update Cash Entry Costs UI
             document.getElementById('calc-cost-deposit').textContent = formatMYR(deposit);
             document.getElementById('calc-cost-legal').textContent = formatMYR(totalLegal);
             document.getElementById('calc-cost-stamp').textContent = totalStamp === 0
@@ -1670,7 +1703,6 @@
                 : formatMYR(totalStamp);
             document.getElementById('calc-total-cash').textContent = formatMYR(totalCashRequired);
 
-            // Build Prospect WhatsApp Summary
             const agentName = (reportState.agentName || 'Atie').trim();
             const waLines = [
                 `🏠 *ANGGARAN PINJAMAN HARTANAH (STARFIGHTER)*`,
@@ -1711,67 +1743,96 @@
         }
 
         // ==========================================
-        // PROGRESSIVE WEB APP (PWA) SETUP
+        // PROGRESSIVE WEB APP (ANDROID & iOS INSTALLABLE)
         // ==========================================
         let deferredPWAPrompt = null;
 
-        function generateStarfighterIconDataUrl(size = 512) {
-            const svgString = `
-                <svg viewBox="0 0 200 200" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <radialGradient id="pwaBg" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#152645"/>
-                            <stop offset="100%" stop-color="#070D19"/>
-                        </radialGradient>
-                        <linearGradient id="pwaGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#F3DF9B"/>
-                            <stop offset="50%" stop-color="#D4AF37"/>
-                            <stop offset="100%" stop-color="#9E7B1C"/>
-                        </linearGradient>
-                        <linearGradient id="pwaSilver" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#FFFFFF"/>
-                            <stop offset="55%" stop-color="#CBD5E1"/>
-                            <stop offset="100%" stop-color="#64748B"/>
-                        </linearGradient>
-                        <linearGradient id="pwaBlue" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#94A3B8"/>
-                            <stop offset="50%" stop-color="#3B82F6"/>
-                            <stop offset="100%" stop-color="#1E3A8A"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="200" height="200" rx="36" fill="url(#pwaBg)"/>
-                    <circle cx="100" cy="105" r="70" fill="none" stroke="url(#pwaGold)" stroke-width="7"/>
-                    <path d="M 42 132 Q 62 96 90 76" fill="none" stroke="#93C5FD" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
-                    <path d="M 45 142 Q 70 116 95 104" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
-                    <polygon points="84,54 86,59 91,59 87,62 88,67 84,64 80,67 81,62 77,59 82,59" fill="#F8FAFC"/>
-                    <polygon points="75,65 76.5,68.5 80,68.5 77,70.5 78,74 75,72 72,74 73,70.5 70,68.5 73.5,68.5" fill="#E2E8F0"/>
-                    <polygon points="67,75 68,77.5 71,77.5 68.5,79 69.5,81.5 67,80 64.5,81.5 65.5,79 63,77.5 66,77.5" fill="#CBD5E1"/>
-                    <line x1="100" y1="22" x2="100" y2="52" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
-                    <rect x="96" y="52" width="8" height="14" fill="url(#pwaSilver)"/>
-                    <rect x="91" y="66" width="18" height="68" fill="url(#pwaBlue)" stroke="#E2E8F0" stroke-width="1"/>
-                    <rect x="82" y="88" width="9" height="46" fill="url(#pwaSilver)"/>
-                    <rect x="109" y="88" width="9" height="46" fill="url(#pwaSilver)"/>
-                    <rect x="20" y="131" width="160" height="22" rx="3" fill="#070D19" opacity="0.88"/>
-                    <text x="100" y="147" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="16" fill="url(#pwaSilver)">STARFIGHTER</text>
-                </svg>
-            `.trim();
-            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
+        // Render high-res PNG icon via Canvas (required by Chrome/Android & iOS Safari)
+        function createStarfighterPngIcon(size) {
+            return new Promise((resolve) => {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                // Background gradient
+                const bgGrad = ctx.createRadialGradient(size * 0.5, size * 0.5, size * 0.05, size * 0.5, size * 0.5, size * 0.55);
+                bgGrad.addColorStop(0, '#182C50');
+                bgGrad.addColorStop(1, '#070D19');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, size, size);
+
+                // Gold Outer Emblem Circle
+                ctx.beginPath();
+                ctx.arc(size * 0.5, size * 0.52, size * 0.35, 0, Math.PI * 2);
+                ctx.strokeStyle = '#D4AF37';
+                ctx.lineWidth = size * 0.035;
+                ctx.stroke();
+
+                // Central Skyscraper Tower
+                ctx.fillStyle = '#3B82F6';
+                ctx.fillRect(size * 0.455, size * 0.33, size * 0.09, size * 0.34);
+
+                ctx.fillStyle = '#CBD5E1';
+                ctx.fillRect(size * 0.41, size * 0.44, size * 0.045, size * 0.23);
+                ctx.fillRect(size * 0.545, size * 0.44, size * 0.045, size * 0.23);
+
+                // Spire
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = size * 0.014;
+                ctx.beginPath();
+                ctx.moveTo(size * 0.5, size * 0.12);
+                ctx.lineTo(size * 0.5, size * 0.33);
+                ctx.stroke();
+
+                // Starfighter Banner
+                ctx.fillStyle = 'rgba(7, 13, 25, 0.92)';
+                ctx.fillRect(size * 0.12, size * 0.65, size * 0.76, size * 0.12);
+
+                ctx.fillStyle = '#F8FAFC';
+                ctx.font = `800 ${Math.round(size * 0.082)}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('STARFIGHTER', size * 0.5, size * 0.715);
+
+                // Overlay Logo Starfighter.jpeg if present on the same host
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    ctx.drawImage(img, 0, 0, size, size);
+                    try {
+                        resolve(canvas.toDataURL('image/png'));
+                    } catch (e) {
+                        resolve(canvas.toDataURL('image/png'));
+                    }
+                };
+                img.onerror = () => {
+                    resolve(canvas.toDataURL('image/png'));
+                };
+                img.src = 'Logo Starfighter.jpeg';
+            });
         }
 
-        function initPWA() {
+        async function initPWA() {
             try {
-                const iconUrl = generateStarfighterIconDataUrl(512);
-                const appleIconEl = document.getElementById('pwa-apple-icon');
-                if (appleIconEl) {
-                    appleIconEl.href = iconUrl;
-                }
+                const [icon192, icon512] = await Promise.all([
+                    createStarfighterPngIcon(192),
+                    createStarfighterPngIcon(512)
+                ]);
 
-                // Build Web App Manifest dynamically so it works in single-file deployments
+                // Apply iOS Safari & Browser Favicon PNG icons
+                const appleIconEl = document.getElementById('pwa-apple-icon');
+                if (appleIconEl) appleIconEl.href = icon192;
+
+                const favIconEl = document.getElementById('pwa-favicon');
+                if (favIconEl) favIconEl.href = icon192;
+
+                // Build valid Web App Manifest with PNG icons (strictly required for Android Chrome Install)
                 const manifest = {
                     name: 'Laporan Aktiviti Harian Starfighter',
                     short_name: 'Starfighter',
                     description: 'Laporan Aktiviti Harian & Kalkulator Pinjaman Hartanah Starfighter',
-                    start_url: './',
+                    start_url: window.location.href.split('#')[0],
                     scope: './',
                     display: 'standalone',
                     orientation: 'portrait-primary',
@@ -1779,25 +1840,30 @@
                     theme_color: '#101B32',
                     icons: [
                         {
-                            src: iconUrl,
-                            sizes: '192x192 512x512',
-                            type: 'image/svg+xml',
+                            src: icon192,
+                            sizes: '192x192',
+                            type: 'image/png',
+                            purpose: 'any maskable'
+                        },
+                        {
+                            src: icon512,
+                            sizes: '512x512',
+                            type: 'image/png',
                             purpose: 'any maskable'
                         }
                     ]
                 };
 
-                const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const manifestDataUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
                 const manifestLink = document.getElementById('pwa-manifest-link');
                 if (manifestLink) {
-                    manifestLink.href = manifestUrl;
+                    manifestLink.href = manifestDataUrl;
                 }
 
-                // Register lightweight Service Worker via Blob on HTTPS / localhost
+                // Register Service Worker on HTTPS / localhost
                 if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
                     const swCode = `
-                        const CACHE_NAME = 'starfighter-pwa-v1';
+                        const CACHE_NAME = 'starfighter-pwa-v2';
                         self.addEventListener('install', (event) => {
                             self.skipWaiting();
                         });
@@ -1822,48 +1888,63 @@
                     `;
                     const swBlob = new Blob([swCode], { type: 'application/javascript' });
                     const swUrl = URL.createObjectURL(swBlob);
-                    navigator.serviceWorker.register(swUrl).catch((err) => {
-                        console.warn('Service worker registration skipped:', err);
-                    });
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
                 }
 
-                // Listen for beforeinstallprompt on supported browsers (Chrome/Edge/Android)
+                // Capture native Android/Chrome install prompt
                 window.addEventListener('beforeinstallprompt', (e) => {
                     e.preventDefault();
                     deferredPWAPrompt = e;
-                    const installBtn = document.getElementById('pwa-install-btn');
-                    if (installBtn) {
-                        installBtn.classList.remove('hidden');
-                        installBtn.classList.add('inline-flex');
-                        lucide.createIcons();
-                    }
+                    const nativeBox = document.getElementById('pwa-native-prompt-box');
+                    if (nativeBox) nativeBox.classList.remove('hidden');
                 });
 
                 window.addEventListener('appinstalled', () => {
                     deferredPWAPrompt = null;
+                    closeInstallModal();
                     const installBtn = document.getElementById('pwa-install-btn');
-                    if (installBtn) {
-                        installBtn.classList.add('hidden');
-                        installBtn.classList.remove('inline-flex');
-                    }
+                    if (installBtn) installBtn.classList.add('hidden');
                     showToast('Aplikasi Dipasang!', 'Starfighter kini tersedia di skrin utama peranti anda.');
                 });
+
+                // Hide Install button if already running inside installed standalone PWA
+                const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+                if (isStandalone) {
+                    const installBtn = document.getElementById('pwa-install-btn');
+                    if (installBtn) installBtn.classList.add('hidden');
+                }
             } catch (err) {
                 console.warn('PWA init warning:', err);
             }
         }
 
-        function installPWA() {
+        function handleInstallClick() {
+            if (deferredPWAPrompt) {
+                triggerNativeInstall();
+            } else {
+                openInstallModal();
+            }
+        }
+
+        function triggerNativeInstall() {
             if (!deferredPWAPrompt) return;
             deferredPWAPrompt.prompt();
             deferredPWAPrompt.userChoice.then(() => {
                 deferredPWAPrompt = null;
-                const installBtn = document.getElementById('pwa-install-btn');
-                if (installBtn) {
-                    installBtn.classList.add('hidden');
-                    installBtn.classList.remove('inline-flex');
-                }
             });
+        }
+
+        function openInstallModal() {
+            const modal = document.getElementById('pwa-install-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeInstallModal() {
+            const modal = document.getElementById('pwa-install-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         // Initialize App on Window Load
@@ -1878,7 +1959,6 @@
             calculateMalaysiaLoan();
             lucide.createIcons();
 
-            // Set live timestamp on WhatsApp preview bubble
             const now = new Date();
             document.getElementById('wa-timestamp').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         });
