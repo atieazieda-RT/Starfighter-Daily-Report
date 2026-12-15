@@ -4,19 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Laporan Aktiviti Harian Starfighter</title>
+    <link rel="icon" href="Logo Starfighter.jpeg">
 
-    <!-- Real Static Web App Manifest & Service Worker support for Android WebAPK (App Drawer Install) -->
+    <!-- PWA Manifest & Mobile Web App Meta Tags -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#101B32">
-    <meta name="application-name" content="Starfighter">
     <meta name="mobile-web-app-capable" content="yes">
-
-    <!-- iOS Safari Standalone App Meta Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Starfighter">
-    <link rel="apple-touch-icon" href="Logo Starfighter.jpeg">
-    <link rel="icon" href="Logo Starfighter.jpeg">
+    <link id="apple-touch-icon" rel="apple-touch-icon" href="Logo Starfighter.jpeg">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -150,7 +147,7 @@
 
             <!-- Install App & Compact Reset Buttons -->
             <div class="flex items-center gap-2 shrink-0">
-                <button onclick="handleInstallClick()" id="pwa-install-btn" type="button" title="Install ke App Drawer"
+                <button onclick="handleInstallClick()" id="pwa-install-btn" type="button" title="Install App"
                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 hover:bg-gold-400 text-navy-950 transition-colors shadow-sm">
                     <i data-lucide="download" class="w-3.5 h-3.5"></i>
                     <span>Install App</span>
@@ -861,63 +858,6 @@
         </div>
     </div>
 
-    <!-- App Drawer Install Guide Modal -->
-    <div id="pwa-install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
-            <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center">
-                        <i data-lucide="smartphone" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-display font-bold text-base text-navy-900">Install ke App Drawer</h3>
-                        <p class="text-xs text-slate-500">Pasang Starfighter sebagai Aplikasi Penuh (WebAPK)</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeInstallModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div id="pwa-native-prompt-box" class="hidden mb-4 p-3.5 rounded-xl bg-gold-50 border border-gold-500/40">
-                <p class="text-xs text-navy-900 font-medium mb-2.5">Peranti Android anda sedia memasang aplikasi ini ke <strong>App Drawer</strong>:</p>
-                <button type="button" onclick="triggerNativeInstall()" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
-                    <i data-lucide="download" class="w-4 h-4"></i>
-                    <span>Install Sekarang ke App Drawer</span>
-                </button>
-            </div>
-
-            <div class="space-y-3 text-xs text-slate-700">
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                    <div class="font-display font-bold text-navy-900 text-sm mb-1.5 flex items-center gap-1.5">
-                        <span>🤖 Android (Google Chrome — App Drawer)</span>
-                    </div>
-                    <ol class="list-decimal list-inside space-y-1.5 text-slate-600">
-                        <li>Pastikan fail <code>manifest.json</code>, <code>sw.js</code>, dan <code>Logo Starfighter.jpeg</code> dimuat naik bersama <code>index.html</code>.</li>
-                        <li>Buka <strong>https://app.rashidrazak.com</strong> menggunakan <strong>Google Chrome</strong>.</li>
-                        <li>Tekan ikon <strong>Menu (⋮)</strong> di penjuru kanan atas &gt; pilih <strong>Install app</strong> (bukan <em>Add to Home screen</em>).</li>
-                        <li>Chrome akan memasang <strong>Starfighter</strong> terus ke dalam <strong>App Drawer</strong> seperti aplikasi Play Store.</li>
-                    </ol>
-                </div>
-
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                    <div class="font-display font-bold text-navy-900 text-sm mb-1.5 flex items-center gap-1.5">
-                        <span>🍎 iPhone / iPad (Safari — App Library)</span>
-                    </div>
-                    <ol class="list-decimal list-inside space-y-1.5 text-slate-600">
-                        <li>Buka laman ini menggunakan <strong>Safari</strong>.</li>
-                        <li>Tekan ikon <strong>Share</strong> di bar bawah &gt; pilih <strong>Add to Home Screen</strong>.</li>
-                        <li>Aplikasi akan muncul di <strong>App Library</strong> iOS secara automatik.</li>
-                    </ol>
-                </div>
-            </div>
-
-            <button type="button" onclick="closeInstallModal()" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition-colors">
-                Faham, Tutup
-            </button>
-        </div>
-    </div>
-
     <!-- Custom Reset Confirmation Modal -->
     <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 backdrop-blur-xs p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
@@ -939,6 +879,54 @@
                     Batal
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- PWA Install Guide Modal (Android & iOS) -->
+    <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-navy-900 border border-gold-500/60 flex items-center justify-center text-gold-400">
+                        <i data-lucide="smartphone" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base text-navy-900">Install Starfighter App</h3>
+                        <p class="text-xs text-slate-500">Pasang terus ke telefon anda</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeInstallModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs text-slate-700">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="font-bold text-navy-900 mb-1 flex items-center gap-1.5">
+                        <span>🤖 Android (Google Chrome):</span>
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1 text-slate-600">
+                        <li>Tekan ikon menu <strong>⋮</strong> di penjuru kanan atas Chrome.</li>
+                        <li>Pilih <strong>Install app</strong> (atau <em>Add to Home screen</em>).</li>
+                        <li>Tekan <strong>Install</strong> untuk dipasang ke dalam App Drawer.</li>
+                    </ol>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="font-bold text-navy-900 mb-1 flex items-center gap-1.5">
+                        <span>🍎 iOS / iPhone (Safari):</span>
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1 text-slate-600">
+                        <li>Buka laman ini menggunakan pelayar <strong>Safari</strong>.</li>
+                        <li>Tekan butang <strong>Share</strong> (ikon kotak dengan anak panah ke atas) di bar bawah.</li>
+                        <li>Skrol ke bawah dan pilih <strong>Add to Home Screen</strong>, kemudian tekan <strong>Add</strong>.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <button type="button" onclick="closeInstallModal()" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-sm transition-colors">
+                Faham, Tutup
+            </button>
         </div>
     </div>
 
@@ -1657,69 +1645,49 @@
             document.body.removeChild(textArea);
         }
 
-        // ==========================================
-        // REAL SERVICE WORKER REGISTRATION FOR WEBAPK (APP DRAWER)
-        // ==========================================
-        let deferredPWAPrompt = null;
+        // PWA Install Prompt & Service Worker Registration
+        let deferredInstallPrompt = null;
 
-        function initWebAPK() {
-            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-                navigator.serviceWorker.register('sw.js').catch(() => {});
-            }
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const installBtn = document.getElementById('pwa-install-btn');
+            if (installBtn) installBtn.classList.remove('hidden');
+        });
 
-            window.addEventListener('beforeinstallprompt', (e) => {
-                e.preventDefault();
-                deferredPWAPrompt = e;
-                const nativeBox = document.getElementById('pwa-native-prompt-box');
-                if (nativeBox) nativeBox.classList.remove('hidden');
-            });
-
-            window.addEventListener('appinstalled', () => {
-                deferredPWAPrompt = null;
-                closeInstallModal();
-                const installBtn = document.getElementById('pwa-install-btn');
-                if (installBtn) installBtn.classList.add('hidden');
-                showToast('Aplikasi Dipasang ke App Drawer!', 'Starfighter telah dipasang sebagai aplikasi penuh.');
-            });
-
-            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-            if (isStandalone) {
-                const installBtn = document.getElementById('pwa-install-btn');
-                if (installBtn) installBtn.classList.add('hidden');
-            }
-        }
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            const installBtn = document.getElementById('pwa-install-btn');
+            if (installBtn) installBtn.classList.add('hidden');
+            showToast('Aplikasi Dipasang!', 'Starfighter berjaya dipasang pada peranti anda.');
+        });
 
         function handleInstallClick() {
-            if (deferredPWAPrompt) {
-                triggerNativeInstall();
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                deferredInstallPrompt.userChoice.then(() => {
+                    deferredInstallPrompt = null;
+                });
             } else {
-                openInstallModal();
+                const modal = document.getElementById('install-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
             }
-        }
-
-        function triggerNativeInstall() {
-            if (!deferredPWAPrompt) return;
-            deferredPWAPrompt.prompt();
-            deferredPWAPrompt.userChoice.then(() => {
-                deferredPWAPrompt = null;
-            });
-        }
-
-        function openInstallModal() {
-            const modal = document.getElementById('pwa-install-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
         }
 
         function closeInstallModal() {
-            const modal = document.getElementById('pwa-install-modal');
+            const modal = document.getElementById('install-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
 
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
-            initWebAPK();
             initLogo();
             loadState();
             syncInputsFromState();
@@ -1727,7 +1695,13 @@
             updateAllPreviews();
             initEventListeners();
             calculateMalaysiaLoan();
+            registerServiceWorker();
             lucide.createIcons();
+
+            if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+                const installBtn = document.getElementById('pwa-install-btn');
+                if (installBtn) installBtn.classList.add('hidden');
+            }
 
             const now = new Date();
             document.getElementById('wa-timestamp').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
