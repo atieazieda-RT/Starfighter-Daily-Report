@@ -5,16 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Laporan Aktiviti Harian Starfighter</title>
 
-    <!-- PWA Meta Tags for Android, Chrome, Edge, and iOS Safari -->
+    <!-- Real Static Web App Manifest & Service Worker support for Android WebAPK (App Drawer Install) -->
+    <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#101B32">
     <meta name="application-name" content="Starfighter">
     <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- iOS Safari Standalone App Meta Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Starfighter">
-    <link id="pwa-manifest-link" rel="manifest">
-    <link id="pwa-apple-icon" rel="apple-touch-icon" sizes="180x180">
-    <link id="pwa-favicon" rel="icon" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="Logo Starfighter.jpeg">
+    <link rel="icon" href="Logo Starfighter.jpeg">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -55,7 +57,6 @@
         }
     </script>
     <style>
-        /* Custom Scrollbar for smooth aesthetic */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -71,7 +72,6 @@
             background: #94a3b8;
         }
 
-        /* Print / PDF Specific Styles to ensure clean A4 layout */
         @media print {
             body * {
                 visibility: hidden;
@@ -100,7 +100,6 @@
                 <div class="relative shrink-0">
                     <div class="w-12 h-12 rounded-full bg-[#0A111F] border-2 border-gold-500/80 shadow-md overflow-hidden flex items-center justify-center">
                         <img id="header-logo-img" src="Logo Starfighter.jpeg" alt="Logo Starfighter" class="w-full h-full object-cover hidden">
-                        <!-- Custom Starfighter Vector Emblem Fallback matching Logo Starfighter.jpeg -->
                         <svg id="header-logo-svg" viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                             <defs>
                                 <radialGradient id="sfBg" cx="50%" cy="50%" r="50%">
@@ -151,9 +150,9 @@
 
             <!-- Install App & Compact Reset Buttons -->
             <div class="flex items-center gap-2 shrink-0">
-                <button onclick="handleInstallClick()" id="pwa-install-btn" type="button" title="Install Aplikasi di Android / iOS"
+                <button onclick="handleInstallClick()" id="pwa-install-btn" type="button" title="Install ke App Drawer"
                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 hover:bg-gold-400 text-navy-950 transition-colors shadow-sm">
-                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
                     <span>Install App</span>
                 </button>
                 <button onclick="openResetModal()" id="header-reset-btn" type="button" title="Reset Borang" aria-label="Reset Borang" class="inline-flex items-center justify-center p-2 rounded-lg text-slate-300 hover:text-white hover:bg-navy-800 transition-colors border border-slate-700/80">
@@ -200,7 +199,6 @@
 
                     <div class="p-5 space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <!-- Date Picker -->
                             <div>
                                 <label for="reportDate" class="block text-xs font-semibold text-slate-700 mb-1.5">
                                     📆 Tarikh (Date)
@@ -209,7 +207,6 @@
                                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-all bg-slate-50/50">
                             </div>
 
-                            <!-- Agent Name -->
                             <div>
                                 <label for="agentName" class="block text-xs font-semibold text-slate-700 mb-1.5">
                                     🤵🏻‍♀️ Nama Ejen (Agent)
@@ -219,7 +216,6 @@
                             </div>
                         </div>
 
-                        <!-- Optional Agency / REN Tag -->
                         <div>
                             <label for="agentTag" class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
                                 <span>🏢 Agensi / Team <span class="text-slate-400 font-normal">(Pilihan untuk PDF)</span></span>
@@ -228,7 +224,6 @@
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-all bg-slate-50/50">
                         </div>
 
-                        <!-- Activity / Platform -->
                         <div>
                             <label for="activityText" class="block text-xs font-semibold text-slate-700 mb-1.5">
                                 📢 Aktiviti Utama
@@ -239,7 +234,7 @@
                     </div>
                 </section>
 
-                <!-- Card 2: SENARAI POSTING (Dynamic Postings) -->
+                <!-- Card 2: SENARAI POSTING -->
                 <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
                     <div class="bg-navy-900 px-5 py-3.5 flex items-center justify-between border-b border-gold-500/30">
                         <div class="flex items-center gap-2.5">
@@ -252,9 +247,7 @@
                     </div>
 
                     <div class="p-5 space-y-4">
-                        <div id="postings-container" class="space-y-3.5">
-                            <!-- Dynamic posting items injected here by JS -->
-                        </div>
+                        <div id="postings-container" class="space-y-3.5"></div>
 
                         <button onclick="addPostingSlot()" type="button"
                             class="w-full py-2.5 px-4 rounded-xl border-2 border-dashed border-slate-300 hover:border-gold-500 hover:bg-gold-50/60 text-slate-600 hover:text-navy-900 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
@@ -264,7 +257,7 @@
                     </div>
                 </section>
 
-                <!-- Card 3: KPI & Pencapaian Harian (Metrics) -->
+                <!-- Card 3: KPI & Pencapaian Harian -->
                 <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
                     <div class="bg-navy-900 px-5 py-3.5 flex items-center justify-between border-b border-gold-500/30">
                         <div class="flex items-center gap-2.5">
@@ -388,7 +381,6 @@
                     </div>
 
                     <div class="p-5 bg-[#EFEAE2] relative">
-                        <!-- WhatsApp Bubble Styling -->
                         <div class="bg-white rounded-2xl rounded-tl-none p-4 sm:p-5 shadow-sm border border-slate-200/70 max-w-xl relative">
                             <pre id="whatsapp-preview-box" class="font-sans text-[13.5px] sm:text-sm text-slate-800 whitespace-pre-wrap break-words leading-relaxed select-all"></pre>
                             <div class="mt-2 flex items-center justify-end gap-1 text-[11px] text-slate-400">
@@ -413,18 +405,13 @@
                         </button>
                     </div>
 
-                    <!-- Scrollable container on small screens to view crisp A4 sheet cleanly -->
                     <div class="p-4 sm:p-6 bg-slate-200/70 overflow-x-auto">
-                        <!-- ACTUAL A4 PDF SHEET TARGET -->
                         <div id="pdf-document" class="bg-white mx-auto w-full max-w-[794px] shadow-xl rounded-sm overflow-hidden border border-slate-200 text-slate-800">
                             
-                            <!-- PDF Top Accent Bar -->
                             <div class="h-2.5 w-full bg-gradient-to-r from-navy-950 via-gold-500 to-navy-950"></div>
 
-                            <!-- PDF Executive Header with Starfighter Logo -->
                             <div class="bg-navy-900 text-white px-7 py-6 sm:px-9 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-b-4 border-gold-500">
                                 <div class="flex items-center gap-4">
-                                    <!-- Starfighter Logo inside PDF -->
                                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#0A111F] border-2 border-gold-500 shadow-lg overflow-hidden shrink-0 flex items-center justify-center">
                                         <img id="pdf-logo-img" src="Logo Starfighter.jpeg" alt="Logo Starfighter" class="w-full h-full object-cover hidden">
                                         <svg id="pdf-logo-svg" viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -493,10 +480,7 @@
                                 </div>
                             </div>
 
-                            <!-- PDF Body Content -->
                             <div class="p-7 sm:p-9 space-y-7">
-                                
-                                <!-- KPI Summary Grid -->
                                 <div>
                                     <div class="flex items-center gap-2 mb-3">
                                         <div class="w-1.5 h-4 bg-gold-500 rounded-full"></div>
@@ -506,7 +490,6 @@
                                     </div>
 
                                     <div class="grid grid-cols-4 gap-3">
-                                        <!-- KPI Box 1 -->
                                         <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-center relative overflow-hidden">
                                             <div class="absolute top-0 inset-x-0 h-1 bg-navy-900"></div>
                                             <div class="text-lg mb-0.5">🆕</div>
@@ -514,7 +497,6 @@
                                             <div class="text-[11px] font-bold uppercase tracking-wide text-slate-500 mt-0.5">New Leads</div>
                                         </div>
 
-                                        <!-- KPI Box 2 -->
                                         <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-center relative overflow-hidden">
                                             <div class="absolute top-0 inset-x-0 h-1 bg-navy-800"></div>
                                             <div class="text-lg mb-0.5">🏠</div>
@@ -522,7 +504,6 @@
                                             <div class="text-[11px] font-bold uppercase tracking-wide text-slate-500 mt-0.5">Viewing</div>
                                         </div>
 
-                                        <!-- KPI Box 3 -->
                                         <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-center relative overflow-hidden">
                                             <div class="absolute top-0 inset-x-0 h-1 bg-gold-500"></div>
                                             <div class="text-lg mb-0.5">🤝</div>
@@ -530,7 +511,6 @@
                                             <div class="text-[11px] font-bold uppercase tracking-wide text-slate-500 mt-0.5">Appointment</div>
                                         </div>
 
-                                        <!-- KPI Box 4 -->
                                         <div class="rounded-xl border border-gold-500/40 bg-gold-50/60 p-3.5 text-center relative overflow-hidden">
                                             <div class="absolute top-0 inset-x-0 h-1 bg-gold-600"></div>
                                             <div class="text-lg mb-0.5">💥</div>
@@ -540,7 +520,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Property Postings Table / List -->
                                 <div>
                                     <div class="flex items-center justify-between mb-3">
                                         <div class="flex items-center gap-2">
@@ -564,14 +543,11 @@
                                                     <th class="py-2.5 px-3.5 font-bold">Pautan (Link)</th>
                                                 </tr>
                                             </thead>
-                                            <tbody id="pdf-postings-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm">
-                                                <!-- Rows dynamically rendered via JS -->
-                                            </tbody>
+                                            <tbody id="pdf-postings-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
                                         </table>
                                     </div>
                                 </div>
 
-                                <!-- PDF Footer Signature / Verification -->
                                 <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-400">
                                     <div>
                                         Dijana secara digital • <span class="font-semibold text-navy-900" id="pdf-footer-agent">Atie</span>
@@ -581,7 +557,6 @@
                                         <span>Laporan Aktiviti Harian Starfighter</span>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
                     </div>
@@ -595,10 +570,7 @@
     <main id="page-calculator" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-            <!-- LEFT COLUMN: Loan & DSR Inputs (5 cols) -->
             <div class="lg:col-span-5 space-y-6">
-
-                <!-- Card 1: Maklumat Hartanah & Pinjaman -->
                 <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
                     <div class="bg-navy-900 px-5 py-3.5 flex items-center justify-between border-b border-gold-500/30">
                         <div class="flex items-center gap-2.5">
@@ -609,7 +581,6 @@
                     </div>
 
                     <div class="p-5 space-y-4">
-                        <!-- Nama Hartanah (Optional) -->
                         <div>
                             <label for="calc-property-name" class="block text-xs font-semibold text-slate-700 mb-1.5">
                                 🏠 Nama Projek / Hartanah <span class="text-slate-400 font-normal">(Pilihan)</span>
@@ -619,7 +590,6 @@
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 bg-slate-50/50">
                         </div>
 
-                        <!-- Harga Hartanah -->
                         <div>
                             <label for="calc-price" class="block text-xs font-semibold text-slate-700 mb-1.5">
                                 💰 Harga Hartanah (RM)
@@ -632,7 +602,6 @@
                             </div>
                         </div>
 
-                        <!-- Margin Pinjaman & Deposit -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label for="calc-margin" class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
@@ -660,7 +629,6 @@
                             </div>
                         </div>
 
-                        <!-- Kadar Faedah & Tempoh Pinjaman -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label for="calc-rate" class="block text-xs font-semibold text-slate-700 mb-1.5">
@@ -687,7 +655,6 @@
                             </div>
                         </div>
 
-                        <!-- Status Pembeli Rumah Pertama (Untuk Pengecualian Duti Setem Malaysia) -->
                         <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-3">
                             <div>
                                 <div class="text-xs font-bold text-slate-800">Pembeli Rumah Pertama?</div>
@@ -701,7 +668,6 @@
                     </div>
                 </section>
 
-                <!-- Card 2: Semakan Kelayakan Gaji & DSR -->
                 <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
                     <div class="bg-navy-900 px-5 py-3.5 flex items-center justify-between border-b border-gold-500/30">
                         <div class="flex items-center gap-2.5">
@@ -750,10 +716,7 @@
                 </section>
             </div>
 
-            <!-- RIGHT COLUMN: Keputusan Pengiraan & Ringkasan Prospek (7 cols) -->
             <div class="lg:col-span-7 space-y-6 lg:sticky lg:top-24">
-
-                <!-- Hero Result Card: Ansuran Bulanan -->
                 <section class="bg-navy-900 text-white rounded-2xl shadow-lg border border-gold-500/40 overflow-hidden">
                     <div class="p-6 sm:p-7">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -780,7 +743,6 @@
                             </div>
                         </div>
 
-                        <!-- 3 Mini Metrics -->
                         <div class="grid grid-cols-3 gap-3 pt-5">
                             <div class="bg-navy-800/80 rounded-xl p-3 border border-slate-700/60">
                                 <div class="text-[11px] text-slate-400">Jumlah Pinjaman</div>
@@ -798,9 +760,7 @@
                     </div>
                 </section>
 
-                <!-- DSR Status & Entry Cost Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- DSR Meter Card -->
                     <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-3">
@@ -827,7 +787,6 @@
                         </div>
                     </section>
 
-                    <!-- Anggaran Kos Guaman & Duti Setem Malaysia -->
                     <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-3">
@@ -860,7 +819,6 @@
                     </section>
                 </div>
 
-                <!-- Share Quotation to Client via WhatsApp -->
                 <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
                     <div class="bg-navy-900 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-gold-500/30">
                         <div class="flex items-center gap-2">
@@ -886,7 +844,6 @@
                         </div>
                     </div>
                 </section>
-
             </div>
         </div>
     </main>
@@ -904,7 +861,7 @@
         </div>
     </div>
 
-    <!-- PWA Install Guide Modal (Android & iOS Safari) -->
+    <!-- App Drawer Install Guide Modal -->
     <div id="pwa-install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-xs p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
             <div class="flex items-center justify-between mb-4">
@@ -913,8 +870,8 @@
                         <i data-lucide="smartphone" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="font-display font-bold text-base text-navy-900">Install Aplikasi Starfighter</h3>
-                        <p class="text-xs text-slate-500">Pasang di Skrin Utama (Android & iOS)</p>
+                        <h3 class="font-display font-bold text-base text-navy-900">Install ke App Drawer</h3>
+                        <p class="text-xs text-slate-500">Pasang Starfighter sebagai Aplikasi Penuh (WebAPK)</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeInstallModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
@@ -922,39 +879,35 @@
                 </button>
             </div>
 
-            <!-- Direct Android Native Prompt Button (if supported) -->
             <div id="pwa-native-prompt-box" class="hidden mb-4 p-3.5 rounded-xl bg-gold-50 border border-gold-500/40">
-                <p class="text-xs text-navy-900 font-medium mb-2.5">Peranti anda menyokong pemasangan terus satu klik:</p>
+                <p class="text-xs text-navy-900 font-medium mb-2.5">Peranti Android anda sedia memasang aplikasi ini ke <strong>App Drawer</strong>:</p>
                 <button type="button" onclick="triggerNativeInstall()" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
                     <i data-lucide="download" class="w-4 h-4"></i>
-                    <span>Install Sekarang</span>
+                    <span>Install Sekarang ke App Drawer</span>
                 </button>
             </div>
 
             <div class="space-y-3 text-xs text-slate-700">
-                <!-- iOS Safari Instructions -->
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
                     <div class="font-display font-bold text-navy-900 text-sm mb-1.5 flex items-center gap-1.5">
-                        <span>🍎 Pengguna iPhone / iPad (Safari)</span>
+                        <span>🤖 Android (Google Chrome — App Drawer)</span>
                     </div>
                     <ol class="list-decimal list-inside space-y-1.5 text-slate-600">
-                        <li>Buka laman ini menggunakan pelayar <strong>Safari</strong>.</li>
-                        <li>Tekan ikon <strong>Share</strong> (kotak dengan anak panah ke atas) di bar bawah.</li>
-                        <li>Skrol ke bawah dan pilih <strong>Add to Home Screen</strong>.</li>
-                        <li>Tekan <strong>Add</strong> di penjuru kanan atas.</li>
+                        <li>Pastikan fail <code>manifest.json</code>, <code>sw.js</code>, dan <code>Logo Starfighter.jpeg</code> dimuat naik bersama <code>index.html</code>.</li>
+                        <li>Buka <strong>https://app.rashidrazak.com</strong> menggunakan <strong>Google Chrome</strong>.</li>
+                        <li>Tekan ikon <strong>Menu (⋮)</strong> di penjuru kanan atas &gt; pilih <strong>Install app</strong> (bukan <em>Add to Home screen</em>).</li>
+                        <li>Chrome akan memasang <strong>Starfighter</strong> terus ke dalam <strong>App Drawer</strong> seperti aplikasi Play Store.</li>
                     </ol>
                 </div>
 
-                <!-- Android Chrome Instructions -->
                 <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
                     <div class="font-display font-bold text-navy-900 text-sm mb-1.5 flex items-center gap-1.5">
-                        <span>🤖 Pengguna Android (Chrome)</span>
+                        <span>🍎 iPhone / iPad (Safari — App Library)</span>
                     </div>
                     <ol class="list-decimal list-inside space-y-1.5 text-slate-600">
-                        <li>Buka laman ini menggunakan <strong>Google Chrome</strong>.</li>
-                        <li>Tekan ikon <strong>Menu (⋮)</strong> di penjuru kanan atas.</li>
-                        <li>Pilih <strong>Install app</strong> atau <strong>Add to Home screen</strong>.</li>
-                        <li>Tekan <strong>Install</strong> untuk menambah ikon Starfighter.</li>
+                        <li>Buka laman ini menggunakan <strong>Safari</strong>.</li>
+                        <li>Tekan ikon <strong>Share</strong> di bar bawah &gt; pilih <strong>Add to Home Screen</strong>.</li>
+                        <li>Aplikasi akan muncul di <strong>App Library</strong> iOS secara automatik.</li>
                     </ol>
                 </div>
             </div>
@@ -965,9 +918,9 @@
         </div>
     </div>
 
-    <!-- Custom Reset Confirmation Modal (No native alert/confirm) -->
+    <!-- Custom Reset Confirmation Modal -->
     <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
             <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
                 <i data-lucide="alert-triangle" class="w-6 h-6"></i>
             </div>
@@ -982,7 +935,7 @@
                 <button type="button" onclick="restoreDefaultTemplate()" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm transition-colors">
                     Pulihkan Template Asal Starfighter
                 </button>
-                <button type="button" onclick="closeResetModal()" class="w-full py-2 px-4 rounded-xl text-slate-500 hover:bg-slate-100 font-medium text-sm transition-colors mt-1">
+                <button type="button" onclick="closeResetModal()" class="w-full py-2.5 px-4 rounded-xl text-slate-500 hover:bg-slate-100 font-medium text-sm transition-colors mt-1">
                     Batal
                 </button>
             </div>
@@ -990,10 +943,8 @@
     </div>
 
     <script>
-        // Storage Key (updated version for Starfighter schema with platform field & blank default slots)
         const STORAGE_KEY = 'starfighter_daily_report_v3';
 
-        // Common Platform Presets for Quick Selection
         const PLATFORM_OPTIONS = [
             'FB Page',
             'FB Group',
@@ -1006,7 +957,6 @@
             'WhatsApp Status'
         ];
 
-        // Default Initial State with empty Aktiviti Utama, Senarai Posting & Link FB slots
         const DEFAULT_STATE = {
             date: '2026-12-15',
             agentName: 'Atie',
@@ -1029,14 +979,12 @@
 
         let reportState = JSON.parse(JSON.stringify(DEFAULT_STATE));
 
-        // Keycap Emoji Helper (1️⃣ to 10️⃣, fallback for >10)
         function getNumberEmoji(num) {
             const keycaps = ['0️⃣', '1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
             if (num >= 0 && num <= 10) return keycaps[num];
             return `${num}.`;
         }
 
-        // Format YYYY-MM-DD to DD/MM/YYYY
         function formatDateDisplay(isoDate) {
             if (!isoDate) return '15/12/2026';
             const parts = isoDate.split('-');
@@ -1044,7 +992,6 @@
             return `${parts[2]}/${parts[1]}/${parts[0]}`;
         }
 
-        // Format YYYY-MM-DD to DD-MM-YYYY for filename
         function formatDateFilename(isoDate) {
             if (!isoDate) return '15-12-2026';
             const parts = isoDate.split('-');
@@ -1052,7 +999,6 @@
             return `${parts[2]}-${parts[1]}-${parts[0]}`;
         }
 
-        // Escape HTML to prevent XSS in preview rendering
         function escapeHtml(str) {
             if (!str) return '';
             return str
@@ -1063,7 +1009,6 @@
                 .replace(/'/g, '&#039;');
         }
 
-        // Load saved data from localStorage
         function loadState() {
             try {
                 const saved = localStorage.getItem(STORAGE_KEY);
@@ -1078,21 +1023,15 @@
                             : DEFAULT_STATE.postings
                     };
                 }
-            } catch (e) {
-                console.warn('Could not load saved state:', e);
-            }
+            } catch (e) {}
         }
 
-        // Save current state to localStorage
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(reportState));
-            } catch (e) {
-                console.warn('Could not save state:', e);
-            }
+            } catch (e) {}
         }
 
-        // Render Dynamic Posting Form Inputs (Title -> Platform -> Link FB)
         function renderPostingsForm() {
             const container = document.getElementById('postings-container');
             const badge = document.getElementById('item-count-badge');
@@ -1116,7 +1055,6 @@
                         ` : ''}
                     </div>
                     <div class="space-y-2">
-                        <!-- Row 1: Tajuk / Nama Hartanah -->
                         <div>
                             <input type="text"
                                 value="${escapeHtml(item.title)}"
@@ -1125,7 +1063,6 @@
                                 class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500">
                         </div>
 
-                        <!-- Row 2: Platform (Above Link Row) -->
                         <div class="relative">
                             <input type="text"
                                 list="platform-presets"
@@ -1136,7 +1073,6 @@
                             <i data-lucide="layers" class="w-3.5 h-3.5 text-gold-600 absolute right-2.5 top-2.5 pointer-events-none"></i>
                         </div>
 
-                        <!-- Row 3: Link FB -->
                         <div class="relative">
                             <input type="url"
                                 value="${escapeHtml(item.link)}"
@@ -1157,7 +1093,6 @@
             lucide.createIcons();
         }
 
-        // Add a new posting slot
         function addPostingSlot() {
             const nextId = reportState.postings.length > 0
                 ? Math.max(...reportState.postings.map(p => p.id)) + 1
@@ -1168,7 +1103,6 @@
             updateAllPreviews();
         }
 
-        // Remove a posting slot
         function removePostingSlot(index) {
             if (reportState.postings.length <= 1) return;
             reportState.postings.splice(index, 1);
@@ -1177,7 +1111,6 @@
             updateAllPreviews();
         }
 
-        // Update posting field
         function updatePostingField(index, field, value) {
             if (reportState.postings[index]) {
                 reportState.postings[index][field] = value;
@@ -1186,7 +1119,6 @@
             }
         }
 
-        // Adjust KPI metric via +/- buttons
         function adjustMetric(key, delta) {
             const current = parseInt(reportState.metrics[key], 10) || 0;
             const next = Math.max(0, current + delta);
@@ -1196,7 +1128,6 @@
             updateAllPreviews();
         }
 
-        // Handle direct numeric input on KPI fields
         function handleMetricInput(key, val) {
             const parsed = Math.max(0, parseInt(val, 10) || 0);
             reportState.metrics[key] = parsed;
@@ -1204,7 +1135,6 @@
             updateAllPreviews();
         }
 
-        // Generate exact WhatsApp formatted string with Platform row above Link row
         function buildWhatsAppText() {
             const formattedDate = formatDateDisplay(reportState.date);
             const name = reportState.agentName.trim() || 'Atie';
@@ -1246,14 +1176,11 @@
             return lines.join('\n');
         }
 
-        // Update both WhatsApp preview and A4 PDF card preview
         function updateAllPreviews() {
-            // 1. Update WhatsApp Preview
             const waText = buildWhatsAppText();
             document.getElementById('whatsapp-preview-box').textContent = waText;
             document.getElementById('whatsapp-share-link').href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
 
-            // 2. Update PDF Card Header & KPIs
             const formattedDate = formatDateDisplay(reportState.date);
             const name = reportState.agentName.trim() || 'Atie';
             const tag = reportState.agentTag.trim();
@@ -1285,7 +1212,6 @@
             document.getElementById('pdf-kpi-appointment').textContent = reportState.metrics.appointment;
             document.getElementById('pdf-kpi-booking').textContent = reportState.metrics.booking;
 
-            // 3. Update PDF Table Rows
             const tbody = document.getElementById('pdf-postings-tbody');
             const filledItems = reportState.postings.filter(p => p.title.trim() || (p.platform || '').trim() || p.link.trim());
             document.getElementById('pdf-active-count').textContent = `${filledItems.length} / ${reportState.postings.length} Slot Diisi`;
@@ -1324,7 +1250,6 @@
             }).join('');
         }
 
-        // Copy WhatsApp Text with fallback for iFrame environments
         function copyWhatsAppText() {
             const text = buildWhatsAppText();
             const textArea = document.createElement('textarea');
@@ -1345,7 +1270,6 @@
             document.body.removeChild(textArea);
         }
 
-        // Generate and Download A4 PDF using html2pdf.js
         function downloadPDF() {
             const element = document.getElementById('pdf-document');
             const cardBtn = document.getElementById('card-pdf-btn');
@@ -1373,8 +1297,7 @@
                 .then(() => {
                     showToast('PDF Berjaya Dijana!', `Fail ${filename} telah dimuat turun.`);
                 })
-                .catch((err) => {
-                    console.error('PDF generation error:', err);
+                .catch(() => {
                     window.print();
                 })
                 .finally(() => {
@@ -1386,7 +1309,6 @@
                 });
         }
 
-        // Tab Switcher for Preview Column
         function switchPreviewTab(mode) {
             const waSec = document.getElementById('whatsapp-section');
             const pdfSec = document.getElementById('pdf-section');
@@ -1413,7 +1335,6 @@
             }
         }
 
-        // Toast Notification Controller
         let toastTimeout;
         function showToast(title, message) {
             const toast = document.getElementById('toast');
@@ -1427,7 +1348,6 @@
             }, 3200);
         }
 
-        // Reset Modal Controls
         function openResetModal() {
             const modal = document.getElementById('reset-modal');
             modal.classList.remove('hidden');
@@ -1485,7 +1405,6 @@
             showToast('Template Dipulihkan', 'Template asal Starfighter telah dimuatkan semula.');
         }
 
-        // Logo Handling: Load 'Logo Starfighter.jpeg' with clean fallback to Starfighter SVG emblem
         function applyLogoSource(src) {
             const headerImg = document.getElementById('header-logo-img');
             const headerSvg = document.getElementById('header-logo-svg');
@@ -1520,7 +1439,6 @@
             applyLogoSource('Logo Starfighter.jpeg');
         }
 
-        // Bind top form input listeners
         function initEventListeners() {
             document.getElementById('reportDate').addEventListener('input', (e) => {
                 reportState.date = e.target.value;
@@ -1547,9 +1465,6 @@
             });
         }
 
-        // ==========================================
-        // PAGE SWITCHER & MALAYSIA LOAN CALCULATOR
-        // ==========================================
         function switchMainPage(page) {
             const pageReport = document.getElementById('page-report');
             const pageCalc = document.getElementById('page-calculator');
@@ -1743,178 +1658,34 @@
         }
 
         // ==========================================
-        // PROGRESSIVE WEB APP (ANDROID & iOS INSTALLABLE)
+        // REAL SERVICE WORKER REGISTRATION FOR WEBAPK (APP DRAWER)
         // ==========================================
         let deferredPWAPrompt = null;
 
-        // Render high-res PNG icon via Canvas (required by Chrome/Android & iOS Safari)
-        function createStarfighterPngIcon(size) {
-            return new Promise((resolve) => {
-                const canvas = document.createElement('canvas');
-                canvas.width = size;
-                canvas.height = size;
-                const ctx = canvas.getContext('2d');
+        function initWebAPK() {
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            }
 
-                // Background gradient
-                const bgGrad = ctx.createRadialGradient(size * 0.5, size * 0.5, size * 0.05, size * 0.5, size * 0.5, size * 0.55);
-                bgGrad.addColorStop(0, '#182C50');
-                bgGrad.addColorStop(1, '#070D19');
-                ctx.fillStyle = bgGrad;
-                ctx.fillRect(0, 0, size, size);
-
-                // Gold Outer Emblem Circle
-                ctx.beginPath();
-                ctx.arc(size * 0.5, size * 0.52, size * 0.35, 0, Math.PI * 2);
-                ctx.strokeStyle = '#D4AF37';
-                ctx.lineWidth = size * 0.035;
-                ctx.stroke();
-
-                // Central Skyscraper Tower
-                ctx.fillStyle = '#3B82F6';
-                ctx.fillRect(size * 0.455, size * 0.33, size * 0.09, size * 0.34);
-
-                ctx.fillStyle = '#CBD5E1';
-                ctx.fillRect(size * 0.41, size * 0.44, size * 0.045, size * 0.23);
-                ctx.fillRect(size * 0.545, size * 0.44, size * 0.045, size * 0.23);
-
-                // Spire
-                ctx.strokeStyle = '#FFFFFF';
-                ctx.lineWidth = size * 0.014;
-                ctx.beginPath();
-                ctx.moveTo(size * 0.5, size * 0.12);
-                ctx.lineTo(size * 0.5, size * 0.33);
-                ctx.stroke();
-
-                // Starfighter Banner
-                ctx.fillStyle = 'rgba(7, 13, 25, 0.92)';
-                ctx.fillRect(size * 0.12, size * 0.65, size * 0.76, size * 0.12);
-
-                ctx.fillStyle = '#F8FAFC';
-                ctx.font = `800 ${Math.round(size * 0.082)}px sans-serif`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('STARFIGHTER', size * 0.5, size * 0.715);
-
-                // Overlay Logo Starfighter.jpeg if present on the same host
-                const img = new Image();
-                img.crossOrigin = 'anonymous';
-                img.onload = () => {
-                    ctx.drawImage(img, 0, 0, size, size);
-                    try {
-                        resolve(canvas.toDataURL('image/png'));
-                    } catch (e) {
-                        resolve(canvas.toDataURL('image/png'));
-                    }
-                };
-                img.onerror = () => {
-                    resolve(canvas.toDataURL('image/png'));
-                };
-                img.src = 'Logo Starfighter.jpeg';
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPWAPrompt = e;
+                const nativeBox = document.getElementById('pwa-native-prompt-box');
+                if (nativeBox) nativeBox.classList.remove('hidden');
             });
-        }
 
-        async function initPWA() {
-            try {
-                const [icon192, icon512] = await Promise.all([
-                    createStarfighterPngIcon(192),
-                    createStarfighterPngIcon(512)
-                ]);
+            window.addEventListener('appinstalled', () => {
+                deferredPWAPrompt = null;
+                closeInstallModal();
+                const installBtn = document.getElementById('pwa-install-btn');
+                if (installBtn) installBtn.classList.add('hidden');
+                showToast('Aplikasi Dipasang ke App Drawer!', 'Starfighter telah dipasang sebagai aplikasi penuh.');
+            });
 
-                // Apply iOS Safari & Browser Favicon PNG icons
-                const appleIconEl = document.getElementById('pwa-apple-icon');
-                if (appleIconEl) appleIconEl.href = icon192;
-
-                const favIconEl = document.getElementById('pwa-favicon');
-                if (favIconEl) favIconEl.href = icon192;
-
-                // Build valid Web App Manifest with PNG icons (strictly required for Android Chrome Install)
-                const manifest = {
-                    name: 'Laporan Aktiviti Harian Starfighter',
-                    short_name: 'Starfighter',
-                    description: 'Laporan Aktiviti Harian & Kalkulator Pinjaman Hartanah Starfighter',
-                    start_url: window.location.href.split('#')[0],
-                    scope: './',
-                    display: 'standalone',
-                    orientation: 'portrait-primary',
-                    background_color: '#101B32',
-                    theme_color: '#101B32',
-                    icons: [
-                        {
-                            src: icon192,
-                            sizes: '192x192',
-                            type: 'image/png',
-                            purpose: 'any maskable'
-                        },
-                        {
-                            src: icon512,
-                            sizes: '512x512',
-                            type: 'image/png',
-                            purpose: 'any maskable'
-                        }
-                    ]
-                };
-
-                const manifestDataUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
-                const manifestLink = document.getElementById('pwa-manifest-link');
-                if (manifestLink) {
-                    manifestLink.href = manifestDataUrl;
-                }
-
-                // Register Service Worker on HTTPS / localhost
-                if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-                    const swCode = `
-                        const CACHE_NAME = 'starfighter-pwa-v2';
-                        self.addEventListener('install', (event) => {
-                            self.skipWaiting();
-                        });
-                        self.addEventListener('activate', (event) => {
-                            event.waitUntil(
-                                caches.keys().then((keys) =>
-                                    Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-                                )
-                            );
-                            self.clients.claim();
-                        });
-                        self.addEventListener('fetch', (event) => {
-                            if (event.request.method !== 'GET') return;
-                            event.respondWith(
-                                fetch(event.request).then((res) => {
-                                    const copy = res.clone();
-                                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
-                                    return res;
-                                }).catch(() => caches.match(event.request))
-                            );
-                        });
-                    `;
-                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                    const swUrl = URL.createObjectURL(swBlob);
-                    navigator.serviceWorker.register(swUrl).catch(() => {});
-                }
-
-                // Capture native Android/Chrome install prompt
-                window.addEventListener('beforeinstallprompt', (e) => {
-                    e.preventDefault();
-                    deferredPWAPrompt = e;
-                    const nativeBox = document.getElementById('pwa-native-prompt-box');
-                    if (nativeBox) nativeBox.classList.remove('hidden');
-                });
-
-                window.addEventListener('appinstalled', () => {
-                    deferredPWAPrompt = null;
-                    closeInstallModal();
-                    const installBtn = document.getElementById('pwa-install-btn');
-                    if (installBtn) installBtn.classList.add('hidden');
-                    showToast('Aplikasi Dipasang!', 'Starfighter kini tersedia di skrin utama peranti anda.');
-                });
-
-                // Hide Install button if already running inside installed standalone PWA
-                const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-                if (isStandalone) {
-                    const installBtn = document.getElementById('pwa-install-btn');
-                    if (installBtn) installBtn.classList.add('hidden');
-                }
-            } catch (err) {
-                console.warn('PWA init warning:', err);
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                const installBtn = document.getElementById('pwa-install-btn');
+                if (installBtn) installBtn.classList.add('hidden');
             }
         }
 
@@ -1947,9 +1718,8 @@
             modal.classList.remove('flex');
         }
 
-        // Initialize App on Window Load
         window.addEventListener('DOMContentLoaded', () => {
-            initPWA();
+            initWebAPK();
             initLogo();
             loadState();
             syncInputsFromState();
