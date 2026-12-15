@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Aktiviti Harian Starfighter</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- html2pdf.js for crisp PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#09101E',
+                            900: '#101B32',
+                            800: '#182848',
+                            700: '#22365E',
+                        },
+                        gold: {
+                            400: '#E5C453',
+                            500: '#D4AF37',
+                            600: '#B59224',
+                            100: '#FBF6E6',
+                            50: '#FDFBF3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for smooth aesthetic */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print / PDF Specific Styles to ensure clean A4 layout */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #pdf-document, #pdf-document * {
+                visibility: visible;
+            }
+            #pdf-document {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                margin: 0 !important;
+            }
+        }
+
+        /* Subtle gold shimmer border */
+        .gold-border-gradient {
+            border-image: linear-gradient(to right, #D4AF37, #F3E5AB, #D4AF37) 1;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-gold-500 selection:text-navy-900">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-navy-900 text-white sticky top-0 z-30 shadow-lg border-b border-gold-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5 min-w-0">
+                <!-- Starfighter Logo Emblem -->
+                <div class="relative shrink-0">
+                    <div class="w-12 h-12 rounded-full bg-[#0A111F] border-2 border-gold-500/80 shadow-md overflow-hidden flex items-center justify-center">
+                        <img id="header-logo-img" src="Logo Starfighter.jpeg" alt="Logo Starfighter" class="w-full h-full object-cover hidden">
+                        <!-- Custom Starfighter Vector Emblem Fallback matching Logo Starfighter.jpeg -->
+                        <svg id="header-logo-svg" viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="sfBg" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#152645"/>
+                                    <stop offset="100%" stop-color="#070D19"/>
+                                </radialGradient>
+                                <linearGradient id="sfGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F3DF9B"/>
+                                    <stop offset="50%" stop-color="#D4AF37"/>
+                                    <stop offset="100%" stop-color="#9E7B1C"/>
+                                </linearGradient>
+                                <linearGradient id="sfSilver" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFFFFF"/>
+                                    <stop offset="55%" stop-color="#CBD5E1"/>
+                                    <stop offset="100%" stop-color="#64748B"/>
+                                </linearGradient>
+                                <linearGradient id="sfTowerBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#94A3B8"/>
+                                    <stop offset="50%" stop-color="#3B82F6"/>
+                                    <stop offset="100%" stop-color="#1E3A8A"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="200" height="200" fill="url(#sfBg)"/>
+                            <!-- Gold Outer Ring -->
+                            <circle cx="100" cy="105" r="72" fill="none" stroke="url(#sfGold)" stroke-width="7"/>
+                            <!-- Shooting Stars Arc -->
+                            <path d="M 42 132 Q 62 96 90 76" fill="none" stroke="#93C5FD" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+                            <path d="M 45 142 Q 70 116 95 104" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+                            <polygon points="84,54 86,59 91,59 87,62 88,67 84,64 80,67 81,62 77,59 82,59" fill="#F8FAFC"/>
+                            <polygon points="75,65 76.5,68.5 80,68.5 77,70.5 78,74 75,72 72,74 73,70.5 70,68.5 73.5,68.5" fill="#E2E8F0"/>
+                            <polygon points="67,75 68,77.5 71,77.5 68.5,79 69.5,81.5 67,80 64.5,81.5 65.5,79 63,77.5 66,77.5" fill="#CBD5E1"/>
+                            <!-- Skyscraper Silhouette -->
+                            <line x1="100" y1="22" x2="100" y2="52" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+                            <rect x="96" y="52" width="8" height="14" fill="url(#sfSilver)"/>
+                            <rect x="91" y="66" width="18" height="68" fill="url(#sfTowerBlue)" stroke="#E2E8F0" stroke-width="1"/>
+                            <rect x="82" y="88" width="9" height="46" fill="url(#sfSilver)"/>
+                            <rect x="109" y="88" width="9" height="46" fill="url(#sfSilver)"/>
+                            <rect x="20" y="131" width="160" height="22" rx="3" fill="#070D19" opacity="0.88"/>
+                            <text x="100" y="147" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="16.5" letter-spacing="1.2" fill="url(#sfSilver)">STARFIGHTER</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Website Title -->
+                <div class="min-w-0">
+                    <h1 class="font-display font-extrabold text-base sm:text-xl tracking-tight text-white truncate">
+                        Laporan Aktiviti Harian Starfighter
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Compact Reset Button -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openResetModal()" id="header-reset-btn" type="button" title="Reset Borang" aria-label="Reset Borang" class="inline-flex items-center justify-center p-2 rounded-lg text-slate-300 hover:text-white hover:bg-navy-800 transition-colors border border-slate-700/80">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Clear & Prominent Page Navigation Tabs Bar -->
+        <div class="bg-navy-950/90 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <nav class="grid grid-cols-2 sm:flex sm:items-center gap-2 py-2" aria-label="Navigasi Halaman">
+                    <button type="button" onclick="switchMainPage('report')" id="nav-page-report"
+                        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-navy-950 shadow-md transition-all">
+                        <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
+                        <span>1. Laporan Aktiviti Harian</span>
+                    </button>
+                    <button type="button" onclick="switchMainPage('calculator')" id="nav-page-calculator"
+                        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900/80 text-slate-300 hover:text-white hover:bg-navy-800 border border-slate-700/70 transition-all">
+                        <i data-lucide="calculator" class="w-4 h-4 shrink-0"></i>
+                        <span>2. Kalkulator Loan Hartanah</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace (PAGE 1: Laporan Aktiviti Harian) -->
+    <main id="page-report" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- LEFT COLUMN: Interactive Input Form (5 cols on desktop) -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- Card 1: Maklumat Asas (Basic Info) -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="bg-navy-900 px-5 py-3.5 flex items-center justify-between border-b border-gold-500/30">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                            <h2 class="font-display font-bold text-sm text-white uppercase tracking-wider">1. Maklumat Laporan</h2>
+                        </div>
+                        <span class="text-[11px] text-gold-400 font-medium">Auto-saved</span>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Date Picker -->
+                            <div>
+                                <label for="reportDate" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    📆 Tarikh (Date)
+                                </label>
+                                <input type="date" id="reportDate" value="2026-12-15"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-all bg-slate-50/50">
+                            </div>
+
+                            <!-- Agent Name -->
+                            <div>
+                                <label for="agentName" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    🤵🏻‍♀️ Nama Ejen (Agent)
+                                </label>
+                                <input type="text" id="agentName" value="Atie" placeholder="Cth: Atie"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-all bg-slate-50/50">
+                            </div>
+                        </div>
+
+                        <!-- Optional Agency / REN Tag -->
+                        <div>
+                            <label for="agentTag" class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
+                                <span>🏢 Agensi / Team <span class="text-slate-400 font-normal">(Pilihan untuk PDF)</span></span>
+                            </label>
+                            <input type="text" id="agentTag" value="Starfighter Team • Real Estate Negotiator" placeholder="Cth: Starfighter Team • REN 12345"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-all bg-slate-50/50">
+                        </div>
+
+                        <!-- Activity / Platform -->
+                        <div>
+                            <label for="activityText" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                📢 Aktiviti Utama
+                            </label>
+                            <input type="text" id="activityText" value="" placeholder="Cth: Posting : FB Page & FB Group"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-all bg-slate-50/50">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Card 2: SENARAI POSTING (Dynamic Postings) -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="bg-navy-900 px-5 py-3.5 flex items-center justify-between border-b border-gold-500/30">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                            <h2 class="font-display font-bold text-sm text-white uppercase tracking-wider">2. SENARAI POSTING</h2>
+                        </div>
+                        <span id="item-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold-500 text-navy-950">
+                            5 Slot
+                        </span>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <div id="postings-container" class="space-y-3.5">
+                            <!-- Dynamic posting items injected here by JS -->
+                        </div>
+
+                        <button onclick="addPostingSlot()" type="button"
+                            class="w-full py-2.5 px-4 rounded-xl border-2 border-dashed border-slate-300 hover:border-gold-500 hover:bg-gold-50/60 text-slate-600 hover:text-navy-900 font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="plus-circle" class="w-4 h-4 text-gold-600"></i>
+                            <span>+ Tambah Slot Posting</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Card 3: KPI & Pencapaian Harian (Metrics) -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="bg-navy-900 px-5 py-3.5 flex items-center justify-between border-b border-gold-500/30">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                            <h2 class="font-display font-bold text-sm text-white uppercase tracking-wider">3. Ringkasan KPI Harian</h2>
+                        </div>
+                        <span class="text-xs text-slate-300">Tekan +/-</span>
+                    </div>
+
+                    <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- New Leads -->
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between gap-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="text-base">🆕</span> New Leads
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white rounded-lg border border-slate-200 p-1">
+                                <button type="button" onclick="adjustMetric('leads', -1)" class="w-9 h-9 rounded-md bg-slate-100 hover:bg-slate-200 active:bg-slate-300 flex items-center justify-center text-slate-700 font-bold transition-colors">
+                                    <i data-lucide="minus" class="w-4 h-4"></i>
+                                </button>
+                                <input type="number" id="metric-leads" value="5" min="0" class="w-14 text-center font-display font-bold text-lg text-navy-900 focus:outline-none" oninput="handleMetricInput('leads', this.value)">
+                                <button type="button" onclick="adjustMetric('leads', 1)" class="w-9 h-9 rounded-md bg-navy-900 hover:bg-navy-800 active:bg-navy-950 flex items-center justify-center text-gold-400 font-bold transition-colors">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Viewing -->
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between gap-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="text-base">🏠</span> Viewing
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white rounded-lg border border-slate-200 p-1">
+                                <button type="button" onclick="adjustMetric('viewing', -1)" class="w-9 h-9 rounded-md bg-slate-100 hover:bg-slate-200 active:bg-slate-300 flex items-center justify-center text-slate-700 font-bold transition-colors">
+                                    <i data-lucide="minus" class="w-4 h-4"></i>
+                                </button>
+                                <input type="number" id="metric-viewing" value="0" min="0" class="w-14 text-center font-display font-bold text-lg text-navy-900 focus:outline-none" oninput="handleMetricInput('viewing', this.value)">
+                                <button type="button" onclick="adjustMetric('viewing', 1)" class="w-9 h-9 rounded-md bg-navy-900 hover:bg-navy-800 active:bg-navy-950 flex items-center justify-center text-gold-400 font-bold transition-colors">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Appointment -->
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between gap-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="text-base">🤝</span> Appointment
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white rounded-lg border border-slate-200 p-1">
+                                <button type="button" onclick="adjustMetric('appointment', -1)" class="w-9 h-9 rounded-md bg-slate-100 hover:bg-slate-200 active:bg-slate-300 flex items-center justify-center text-slate-700 font-bold transition-colors">
+                                    <i data-lucide="minus" class="w-4 h-4"></i>
+                                </button>
+                                <input type="number" id="metric-appointment" value="1" min="0" class="w-14 text-center font-display font-bold text-lg text-navy-900 focus:outline-none" oninput="handleMetricInput('appointment', this.value)">
+                                <button type="button" onclick="adjustMetric('appointment', 1)" class="w-9 h-9 rounded-md bg-navy-900 hover:bg-navy-800 active:bg-navy-950 flex items-center justify-center text-gold-400 font-bold transition-colors">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Booking -->
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between gap-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                    <span class="text-base">💥</span> Booking
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between bg-white rounded-lg border border-slate-200 p-1">
+                                <button type="button" onclick="adjustMetric('booking', -1)" class="w-9 h-9 rounded-md bg-slate-100 hover:bg-slate-200 active:bg-slate-300 flex items-center justify-center text-slate-700 font-bold transition-colors">
+                                    <i data-lucide="minus" class="w-4 h-4"></i>
+                                </button>
+                                <input type="number" id="metric-booking" value="0" min="0" class="w-14 text-center font-display font-bold text-lg text-navy-900 focus:outline-none" oninput="handleMetricInput('booking', this.value)">
+                                <button type="button" onclick="adjustMetric('booking', 1)" class="w-9 h-9 rounded-md bg-navy-900 hover:bg-navy-800 active:bg-navy-950 flex items-center justify-center text-gold-400 font-bold transition-colors">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- RIGHT COLUMN: Live Dual Output (7 cols on desktop) -->
+            <div class="lg:col-span-7 space-y-6 lg:sticky lg:top-24">
+
+                <!-- Mobile/Tablet View Switcher Tabs -->
+                <div class="flex p-1 bg-navy-900/10 rounded-xl border border-slate-200/80">
+                    <button type="button" onclick="switchPreviewTab('both')" id="tab-both" class="flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all bg-navy-900 text-white shadow-sm">
+                        Semua Preview
+                    </button>
+                    <button type="button" onclick="switchPreviewTab('whatsapp')" id="tab-whatsapp" class="flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition-all">
+                        💬 WhatsApp Text
+                    </button>
+                    <button type="button" onclick="switchPreviewTab('pdf')" id="tab-pdf" class="flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition-all">
+                        📄 PDF A4 Card
+                    </button>
+                </div>
+
+                <!-- OUTPUT 1: WhatsApp / Telegram Formatted Text Card -->
+                <section id="whatsapp-section" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="bg-navy-900 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-gold-500/30">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <h3 class="font-display font-bold text-sm text-white">Live WhatsApp / Telegram Format</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="copyWhatsAppText()"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 hover:bg-gold-400 text-navy-950 transition-all active:scale-95 shadow-sm">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Copy Text</span>
+                            </button>
+                            <a id="whatsapp-share-link" href="#" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all active:scale-95 shadow-sm">
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="p-5 bg-[#EFEAE2] relative">
+                        <!-- WhatsApp Bubble Styling -->
+                        <div class="bg-white rounded-2xl rounded-tl-none p-4 sm:p-5 shadow-sm border border-slate-200/70 max-w-xl relative">
+                            <pre id="whatsapp-preview-box" class="font-sans text-[13.5px] sm:text-sm text-slate-800 whitespace-pre-wrap break-words leading-relaxed select-all"></pre>
+                            <div class="mt-2 flex items-center justify-end gap-1 text-[11px] text-slate-400">
+                                <span id="wa-timestamp">8:18 PM</span>
+                                <i data-lucide="check-check" class="w-3.5 h-3.5 text-sky-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- OUTPUT 2: Executive A4 PDF Report Card -->
+                <section id="pdf-section" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="bg-navy-900 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-gold-500/30">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="file-text" class="w-4 h-4 text-gold-400"></i>
+                            <h3 class="font-display font-bold text-sm text-white">Executive PDF Report Preview</h3>
+                        </div>
+                        <button type="button" onclick="downloadPDF()" id="card-pdf-btn"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-500 text-navy-950 transition-all active:scale-95 shadow-sm">
+                            <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+                            <span>Generate PDF</span>
+                        </button>
+                    </div>
+
+                    <!-- Scrollable container on small screens to view crisp A4 sheet cleanly -->
+                    <div class="p-4 sm:p-6 bg-slate-200/70 overflow-x-auto">
+                        <!-- ACTUAL A4 PDF SHEET TARGET -->
+                        <div id="pdf-document" class="bg-white mx-auto w-full max-w-[794px] shadow-xl rounded-sm overflow-hidden border border-slate-200 text-slate-800">
+                            
+                            <!-- PDF Top Accent Bar -->
+                            <div class="h-2.5 w-full bg-gradient-to-r from-navy-950 via-gold-500 to-navy-950"></div>
+
+                            <!-- PDF Executive Header with Starfighter Logo -->
+                            <div class="bg-navy-900 text-white px-7 py-6 sm:px-9 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-b-4 border-gold-500">
+                                <div class="flex items-center gap-4">
+                                    <!-- Starfighter Logo inside PDF -->
+                                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#0A111F] border-2 border-gold-500 shadow-lg overflow-hidden shrink-0 flex items-center justify-center">
+                                        <img id="pdf-logo-img" src="Logo Starfighter.jpeg" alt="Logo Starfighter" class="w-full h-full object-cover hidden">
+                                        <svg id="pdf-logo-svg" viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                            <defs>
+                                                <radialGradient id="pdfSfBg" cx="50%" cy="50%" r="50%">
+                                                    <stop offset="0%" stop-color="#152645"/>
+                                                    <stop offset="100%" stop-color="#070D19"/>
+                                                </radialGradient>
+                                                <linearGradient id="pdfSfGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                    <stop offset="0%" stop-color="#F3DF9B"/>
+                                                    <stop offset="50%" stop-color="#D4AF37"/>
+                                                    <stop offset="100%" stop-color="#9E7B1C"/>
+                                                </linearGradient>
+                                                <linearGradient id="pdfSfSilver" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                    <stop offset="0%" stop-color="#FFFFFF"/>
+                                                    <stop offset="55%" stop-color="#CBD5E1"/>
+                                                    <stop offset="100%" stop-color="#64748B"/>
+                                                </linearGradient>
+                                                <linearGradient id="pdfSfTowerBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                    <stop offset="0%" stop-color="#94A3B8"/>
+                                                    <stop offset="50%" stop-color="#3B82F6"/>
+                                                    <stop offset="100%" stop-color="#1E3A8A"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <rect width="200" height="200" fill="url(#pdfSfBg)"/>
+                                            <circle cx="100" cy="105" r="72" fill="none" stroke="url(#pdfSfGold)" stroke-width="7"/>
+                                            <path d="M 42 132 Q 62 96 90 76" fill="none" stroke="#93C5FD" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+                                            <path d="M 45 142 Q 70 116 95 104" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+                                            <polygon points="84,54 86,59 91,59 87,62 88,67 84,64 80,67 81,62 77,59 82,59" fill="#F8FAFC"/>
+                                            <polygon points="75,65 76.5,68.5 80,68.5 77,70.5 78,74 75,72 72,74 73,70.5 70,68.5 73.5,68.5" fill="#E2E8F0"/>
+                                            <polygon points="67,75 68,77.5 71,77.5 68.5,79 69.5,81.5 67,80 64.5,81.5 65.5,79 63,77.5 66,77.5" fill="#CBD5E1"/>
+                                            <line x1="100" y1="22" x2="100" y2="52" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+                                            <rect x="96" y="52" width="8" height="14" fill="url(#pdfSfSilver)"/>
+                                            <rect x="91" y="66" width="18" height="68" fill="url(#pdfSfTowerBlue)" stroke="#E2E8F0" stroke-width="1"/>
+                                            <rect x="82" y="88" width="9" height="46" fill="url(#pdfSfSilver)"/>
+                                            <rect x="109" y="88" width="9" height="46" fill="url(#pdfSfSilver)"/>
+                                            <rect x="20" y="131" width="160" height="22" rx="3" fill="#070D19" opacity="0.88"/>
+                                            <text x="100" y="147" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="16.5" letter-spacing="1.2" fill="url(#pdfSfSilver)">STARFIGHTER</text>
+                                        </svg>
+                                    </div>
+
+                                    <div>
+                                        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-gold-500/20 border border-gold-500/40 text-gold-400 text-[10px] font-bold uppercase tracking-widest mb-1.5">
+                                            STARFIGHTER • DAILY ACTIVITY LOG
+                                        </div>
+                                        <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white leading-snug">
+                                            LAPORAN AKTIVITI HARIAN STARFIGHTER
+                                        </h1>
+                                        <p id="pdf-activity-subtitle" class="text-xs sm:text-sm text-gold-400 font-medium mt-1"></p>
+                                    </div>
+                                </div>
+
+                                <div class="sm:text-right bg-navy-800/80 px-4 py-3 rounded-xl border border-gold-500/30 shrink-0">
+                                    <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Tarikh Laporan</div>
+                                    <div id="pdf-date-display" class="font-display font-bold text-base sm:text-lg text-gold-400">
+                                        15/12/2026
+                                    </div>
+                                    <div class="mt-1.5 pt-1.5 border-t border-slate-700/80">
+                                        <div id="pdf-agent-display" class="font-bold text-sm text-white">
+                                            Atie
+                                        </div>
+                                        <div id="pdf-tag-display" class="text-[11px] text-slate-300">
+                                            Starfighter Team • Real Estate Negotiator
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PDF Body Content -->
+                            <div class="p-7 sm:p-9 space-y-7">
+                                
+                                <!-- KPI Summary Grid -->
+                                <div>
+                                    <div class="flex items-center gap-2 mb-3">
+                                        <div class="w-1.5 h-4 bg-gold-500 rounded-full"></div>
+                                        <h2 class="font-display font-bold text-xs uppercase tracking-wider text-navy-900">
+                                            Ringkasan Prestasi & KPI Harian
+                                        </h2>
+                                    </div>
+
+                                    <div class="grid grid-cols-4 gap-3">
+                                        <!-- KPI Box 1 -->
+                                        <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-center relative overflow-hidden">
+                                            <div class="absolute top-0 inset-x-0 h-1 bg-navy-900"></div>
+                                            <div class="text-lg mb-0.5">🆕</div>
+                                            <div id="pdf-kpi-leads" class="font-display font-extrabold text-2xl text-navy-900">5</div>
+                                            <div class="text-[11px] font-bold uppercase tracking-wide text-slate-500 mt-0.5">New Leads</div>
+                                        </div>
+
+                                        <!-- KPI Box 2 -->
+                                        <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-center relative overflow-hidden">
+                                            <div class="absolute top-0 inset-x-0 h-1 bg-navy-800"></div>
+                                            <div class="text-lg mb-0.5">🏠</div>
+                                            <div id="pdf-kpi-viewing" class="font-display font-extrabold text-2xl text-navy-900">0</div>
+                                            <div class="text-[11px] font-bold uppercase tracking-wide text-slate-500 mt-0.5">Viewing</div>
+                                        </div>
+
+                                        <!-- KPI Box 3 -->
+                                        <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-center relative overflow-hidden">
+                                            <div class="absolute top-0 inset-x-0 h-1 bg-gold-500"></div>
+                                            <div class="text-lg mb-0.5">🤝</div>
+                                            <div id="pdf-kpi-appointment" class="font-display font-extrabold text-2xl text-navy-900">1</div>
+                                            <div class="text-[11px] font-bold uppercase tracking-wide text-slate-500 mt-0.5">Appointment</div>
+                                        </div>
+
+                                        <!-- KPI Box 4 -->
+                                        <div class="rounded-xl border border-gold-500/40 bg-gold-50/60 p-3.5 text-center relative overflow-hidden">
+                                            <div class="absolute top-0 inset-x-0 h-1 bg-gold-600"></div>
+                                            <div class="text-lg mb-0.5">💥</div>
+                                            <div id="pdf-kpi-booking" class="font-display font-extrabold text-2xl text-navy-900">0</div>
+                                            <div class="text-[11px] font-bold uppercase tracking-wide text-gold-600 mt-0.5">Booking</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Property Postings Table / List -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-1.5 h-4 bg-gold-500 rounded-full"></div>
+                                            <h2 class="font-display font-bold text-xs uppercase tracking-wider text-navy-900">
+                                                SENARAI POSTING
+                                            </h2>
+                                        </div>
+                                        <span id="pdf-active-count" class="text-xs font-semibold text-slate-500">
+                                            0 / 5 Slot Diisi
+                                        </span>
+                                    </div>
+
+                                    <div class="rounded-xl border border-slate-200 overflow-hidden">
+                                        <table class="w-full text-left border-collapse">
+                                            <thead>
+                                                <tr class="bg-navy-900 text-white text-[11px] uppercase tracking-wider">
+                                                    <th class="py-2.5 px-3 w-12 text-center font-bold text-gold-400">No.</th>
+                                                    <th class="py-2.5 px-3.5 font-bold">Tajuk / Hartanah</th>
+                                                    <th class="py-2.5 px-3.5 font-bold w-32">Platform</th>
+                                                    <th class="py-2.5 px-3.5 font-bold">Pautan (Link)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="pdf-postings-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm">
+                                                <!-- Rows dynamically rendered via JS -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- PDF Footer Signature / Verification -->
+                                <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-400">
+                                    <div>
+                                        Dijana secara digital • <span class="font-semibold text-navy-900" id="pdf-footer-agent">Atie</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                                        <span>Laporan Aktiviti Harian Starfighter</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- SECOND PAGE (PAGE 2: Kalkulator Loan Hartanah Malaysia) -->
+    <main id="page-calculator" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- LEFT COLUMN: Loan & DSR Inputs (5 cols) -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <!-- Card 1: Maklumat Hartanah & Pinjaman -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="bg-navy-900 px-5 py-3.5 flex items-center justify-between border-b border-gold-500/30">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                            <h2 class="font-display font-bold text-sm text-white uppercase tracking-wider">1. Maklumat Pinjaman Hartanah</h2>
+                        </div>
+                        <span class="text-[11px] text-gold-400 font-semibold">MYR (RM)</span>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <!-- Nama Hartanah (Optional) -->
+                        <div>
+                            <label for="calc-property-name" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                🏠 Nama Projek / Hartanah <span class="text-slate-400 font-normal">(Pilihan)</span>
+                            </label>
+                            <input type="text" id="calc-property-name" placeholder="Cth: Taman Seri Teratai / Tanah KKB"
+                                oninput="calculateMalaysiaLoan()"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 bg-slate-50/50">
+                        </div>
+
+                        <!-- Harga Hartanah -->
+                        <div>
+                            <label for="calc-price" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                💰 Harga Hartanah (RM)
+                            </label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-2.5 text-sm font-bold text-slate-400">RM</span>
+                                <input type="number" id="calc-price" value="350000" min="10000" step="5000"
+                                    oninput="syncDownpaymentFromMargin(); calculateMalaysiaLoan()"
+                                    class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 bg-slate-50/50">
+                            </div>
+                        </div>
+
+                        <!-- Margin Pinjaman & Deposit -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="calc-margin" class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
+                                    <span>📊 Margin Loan (%)</span>
+                                    <span id="calc-margin-badge" class="text-gold-600 font-bold">90%</span>
+                                </label>
+                                <select id="calc-margin" onchange="syncDownpaymentFromMargin(); calculateMalaysiaLoan()"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-gold-500 bg-slate-50/50">
+                                    <option value="100">100% (Full Loan / LPPSA / SJKP)</option>
+                                    <option value="95">95% (Termasuk MRTT/Legal)</option>
+                                    <option value="90" selected>90% (Standard Rumah 1 & 2)</option>
+                                    <option value="85">85% (Deposit 15%)</option>
+                                    <option value="80">80% (Deposit 20%)</option>
+                                    <option value="70">70% (Rumah ke-3 / Komersial)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="calc-downpayment" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    💵 Deposit / Downpayment (RM)
+                                </label>
+                                <input type="number" id="calc-downpayment" value="35000" min="0" step="1000"
+                                    oninput="calculateMalaysiaLoan()"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-gold-500 bg-slate-50/50">
+                            </div>
+                        </div>
+
+                        <!-- Kadar Faedah & Tempoh Pinjaman -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="calc-rate" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    📈 Kadar Faedah / Profit (% p.a.)
+                                </label>
+                                <input type="number" id="calc-rate" value="4.00" min="1" max="15" step="0.05"
+                                    oninput="calculateMalaysiaLoan()"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500 bg-slate-50/50">
+                            </div>
+
+                            <div>
+                                <label for="calc-tenure" class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
+                                    <span>⏳ Tempoh (Tahun)</span>
+                                    <span id="calc-tenure-badge" class="text-navy-900 font-bold">35 Thn</span>
+                                </label>
+                                <input type="range" id="calc-tenure" value="35" min="5" max="35" step="1"
+                                    oninput="document.getElementById('calc-tenure-badge').textContent = this.value + ' Thn'; calculateMalaysiaLoan()"
+                                    class="w-full accent-navy-900 mt-2 cursor-pointer">
+                                <div class="flex justify-between text-[10px] text-slate-400 font-medium mt-0.5">
+                                    <span>5 Thn</span>
+                                    <span>20 Thn</span>
+                                    <span>35 Thn (Max BNM)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Status Pembeli Rumah Pertama (Untuk Pengecualian Duti Setem Malaysia) -->
+                        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xs font-bold text-slate-800">Pembeli Rumah Pertama?</div>
+                                <div class="text-[11px] text-slate-500">Pengecualian duti setem (sehingga RM500k)</div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="calc-first-home" checked onchange="calculateMalaysiaLoan()" class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-navy-900"></div>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Card 2: Semakan Kelayakan Gaji & DSR -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="bg-navy-900 px-5 py-3.5 flex items-center justify-between border-b border-gold-500/30">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                            <h2 class="font-display font-bold text-sm text-white uppercase tracking-wider">2. Semakan Kelayakan DSR Pembeli</h2>
+                        </div>
+                        <span class="text-[11px] text-slate-300">Anggaran Bank</span>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="calc-net-income" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    💼 Gaji Bersih Bulanan (RM)
+                                </label>
+                                <input type="number" id="calc-net-income" value="4500" min="0" step="100"
+                                    oninput="calculateMalaysiaLoan()"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-gold-500 bg-slate-50/50">
+                            </div>
+
+                            <div>
+                                <label for="calc-commitments" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    💳 Komitmen Sedia Ada (RM)
+                                </label>
+                                <input type="number" id="calc-commitments" value="800" min="0" step="50"
+                                    oninput="calculateMalaysiaLoan()"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-rose-700 focus:outline-none focus:ring-2 focus:ring-gold-500 bg-slate-50/50">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="calc-dsr-limit" class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
+                                <span>🎯 Had DSR Maksimum Bank (%)</span>
+                                <span id="calc-dsr-limit-label" class="font-bold text-navy-900">70%</span>
+                            </label>
+                            <input type="range" id="calc-dsr-limit" value="70" min="50" max="85" step="5"
+                                oninput="document.getElementById('calc-dsr-limit-label').textContent = this.value + '%'; calculateMalaysiaLoan()"
+                                class="w-full accent-gold-600 cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-400 font-medium mt-0.5">
+                                <span>50% (Gaji &lt; RM3k)</span>
+                                <span>70% (Standard)</span>
+                                <span>80-85% (Gaji Tinggi)</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- RIGHT COLUMN: Keputusan Pengiraan & Ringkasan Prospek (7 cols) -->
+            <div class="lg:col-span-7 space-y-6 lg:sticky lg:top-24">
+
+                <!-- Hero Result Card: Ansuran Bulanan -->
+                <section class="bg-navy-900 text-white rounded-2xl shadow-lg border border-gold-500/40 overflow-hidden">
+                    <div class="p-6 sm:p-7">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-400 text-xs font-bold uppercase tracking-wider">
+                                🏦 Anggaran Bayaran Bulanan
+                            </span>
+                            <span id="calc-loan-amount-badge" class="text-xs font-semibold text-slate-300">
+                                Jumlah Pinjaman: RM 315,000
+                            </span>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-700/80">
+                            <div>
+                                <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Ansuran Bulanan (Est.)</div>
+                                <div id="calc-monthly-payment" class="font-display font-extrabold text-3xl sm:text-5xl text-gold-400 tracking-tight mt-1">
+                                    RM 1,395
+                                </div>
+                            </div>
+                            <div class="sm:text-right">
+                                <div class="text-xs text-slate-400">Minimum Gaji Bersih Disyorkan</div>
+                                <div id="calc-min-salary" class="font-display font-bold text-lg text-white mt-0.5">
+                                    RM 3,136 / bln
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3 Mini Metrics -->
+                        <div class="grid grid-cols-3 gap-3 pt-5">
+                            <div class="bg-navy-800/80 rounded-xl p-3 border border-slate-700/60">
+                                <div class="text-[11px] text-slate-400">Jumlah Pinjaman</div>
+                                <div id="calc-res-principal" class="font-display font-bold text-sm sm:text-base text-white mt-0.5">RM 315,000</div>
+                            </div>
+                            <div class="bg-navy-800/80 rounded-xl p-3 border border-slate-700/60">
+                                <div class="text-[11px] text-slate-400">Jumlah Faedah</div>
+                                <div id="calc-res-interest" class="font-display font-bold text-sm sm:text-base text-amber-300 mt-0.5">RM 270,836</div>
+                            </div>
+                            <div class="bg-navy-800/80 rounded-xl p-3 border border-slate-700/60">
+                                <div class="text-[11px] text-slate-400">Jumlah Bayaran Balik</div>
+                                <div id="calc-res-total" class="font-display font-bold text-sm sm:text-base text-slate-200 mt-0.5">RM 585,836</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DSR Status & Entry Cost Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- DSR Meter Card -->
+                    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-display font-bold text-sm text-navy-900 flex items-center gap-2">
+                                    <span>📊 Status DSR Pembeli</span>
+                                </h3>
+                                <span id="calc-dsr-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
+                                    LULUS (48.8%)
+                                </span>
+                            </div>
+
+                            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80 my-3">
+                                <div id="calc-dsr-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 48.8%"></div>
+                            </div>
+
+                            <p id="calc-dsr-advice" class="text-xs text-slate-600 leading-relaxed">
+                                Nisbah hutang berada di bawah had bank. Pembeli mempunyai baki kapasiti komitmen yang sihat.
+                            </p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="text-slate-500">Jumlah Komitmen Baru:</span>
+                            <span id="calc-total-commitment" class="font-bold text-navy-900">RM 2,195 / bln</span>
+                        </div>
+                    </section>
+
+                    <!-- Anggaran Kos Guaman & Duti Setem Malaysia -->
+                    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-display font-bold text-sm text-navy-900 flex items-center gap-2">
+                                    <span>🧾 Anggaran Kos Masuk (Cash)</span>
+                                </h3>
+                                <span class="text-[11px] font-semibold text-slate-400">SRO 2023</span>
+                            </div>
+
+                            <div class="space-y-2 text-xs">
+                                <div class="flex justify-between text-slate-600">
+                                    <span>Deposit Hartanah:</span>
+                                    <span id="calc-cost-deposit" class="font-semibold text-slate-800">RM 35,000</span>
+                                </div>
+                                <div class="flex justify-between text-slate-600">
+                                    <span>Yuran Guaman (SPA + Loan):</span>
+                                    <span id="calc-cost-legal" class="font-semibold text-slate-800">RM 6,650</span>
+                                </div>
+                                <div class="flex justify-between text-slate-600">
+                                    <span>Duti Setem (MOT + Loan):</span>
+                                    <span id="calc-cost-stamp" class="font-semibold text-emerald-700">RM 0 (Pengecualian)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="font-bold text-slate-700">Anggaran Tunai Diperlukan:</span>
+                            <span id="calc-total-cash" class="font-display font-extrabold text-sm text-navy-900">RM 41,650</span>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Share Quotation to Client via WhatsApp -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="bg-navy-900 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-gold-500/30">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="message-square-share" class="w-4 h-4 text-gold-400"></i>
+                            <h3 class="font-display font-bold text-sm text-white">Ringkasan Kiraan Untuk Prospek (WhatsApp)</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="copyLoanSummaryText()"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-gold-500 hover:bg-gold-400 text-navy-950 transition-all active:scale-95 shadow-sm">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Copy Kiraan</span>
+                            </button>
+                            <a id="calc-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all active:scale-95 shadow-sm">
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                <span>Hantar Prospek</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-5 bg-[#EFEAE2]">
+                        <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm border border-slate-200/70">
+                            <pre id="calc-whatsapp-preview" class="font-sans text-xs sm:text-[13.5px] text-slate-800 whitespace-pre-wrap break-words leading-relaxed select-all"></pre>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-navy-900 text-white px-4 py-3 rounded-xl shadow-xl border border-gold-500/40 flex items-center gap-3">
+            <div class="w-7 h-7 rounded-lg bg-gold-500/20 flex items-center justify-center text-gold-400">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            </div>
+            <div>
+                <p id="toast-title" class="text-sm font-bold text-white">Berjaya!</p>
+                <p id="toast-message" class="text-xs text-slate-300">Teks laporan telah disalin.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Reset Confirmation Modal (No native alert/confirm) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900">Reset Borang Laporan?</h3>
+            <p class="text-sm text-slate-600 mt-1.5">
+                Anda boleh memilih untuk mengosongkan semua slot atau kembali ke contoh asal Atie.
+            </p>
+            <div class="mt-6 flex flex-col gap-2">
+                <button type="button" onclick="clearAllFields()" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition-colors">
+                    Kosongkan Semua (Laporan Baru)
+                </button>
+                <button type="button" onclick="restoreDefaultTemplate()" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm transition-colors">
+                    Pulihkan Template Asal Starfighter
+                </button>
+                <button type="button" onclick="closeResetModal()" class="w-full py-2 px-4 rounded-xl text-slate-500 hover:bg-slate-100 font-medium text-sm transition-colors mt-1">
+                    Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Storage Key (updated version for Starfighter schema with platform field & blank default slots)
+        const STORAGE_KEY = 'starfighter_daily_report_v3';
+
+        // Common Platform Presets for Quick Selection
+        const PLATFORM_OPTIONS = [
+            'FB Page',
+            'FB Group',
+            'FB Page & FB Group',
+            'Mudah.my',
+            'PropertyGuru',
+            'iProperty',
+            'TikTok',
+            'Instagram',
+            'WhatsApp Status'
+        ];
+
+        // Default Initial State with empty Aktiviti Utama, Senarai Posting & Link FB slots
+        const DEFAULT_STATE = {
+            date: '2026-12-15',
+            agentName: 'Atie',
+            agentTag: 'Starfighter Team • Real Estate Negotiator',
+            activity: '',
+            postings: [
+                { id: 1, title: '', platform: '', link: '' },
+                { id: 2, title: '', platform: '', link: '' },
+                { id: 3, title: '', platform: '', link: '' },
+                { id: 4, title: '', platform: '', link: '' },
+                { id: 5, title: '', platform: '', link: '' }
+            ],
+            metrics: {
+                leads: 5,
+                viewing: 0,
+                appointment: 1,
+                booking: 0
+            }
+        };
+
+        let reportState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+        // Keycap Emoji Helper (1️⃣ to 10️⃣, fallback for >10)
+        function getNumberEmoji(num) {
+            const keycaps = ['0️⃣', '1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
+            if (num >= 0 && num <= 10) return keycaps[num];
+            return `${num}.`;
+        }
+
+        // Format YYYY-MM-DD to DD/MM/YYYY
+        function formatDateDisplay(isoDate) {
+            if (!isoDate) return '15/12/2026';
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        // Format YYYY-MM-DD to DD-MM-YYYY for filename
+        function formatDateFilename(isoDate) {
+            if (!isoDate) return '15-12-2026';
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            return `${parts[2]}-${parts[1]}-${parts[0]}`;
+        }
+
+        // Escape HTML to prevent XSS in preview rendering
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Load saved data from localStorage
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    reportState = {
+                        ...DEFAULT_STATE,
+                        ...parsed,
+                        metrics: { ...DEFAULT_STATE.metrics, ...(parsed.metrics || {}) },
+                        postings: Array.isArray(parsed.postings) && parsed.postings.length > 0
+                            ? parsed.postings
+                            : DEFAULT_STATE.postings
+                    };
+                }
+            } catch (e) {
+                console.warn('Could not load saved state:', e);
+            }
+        }
+
+        // Save current state to localStorage
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(reportState));
+            } catch (e) {
+                console.warn('Could not save state:', e);
+            }
+        }
+
+        // Render Dynamic Posting Form Inputs (Title -> Platform -> Link FB)
+        function renderPostingsForm() {
+            const container = document.getElementById('postings-container');
+            const badge = document.getElementById('item-count-badge');
+            badge.textContent = `${reportState.postings.length} Slot`;
+
+            container.innerHTML = reportState.postings.map((item, idx) => {
+                const num = idx + 1;
+                const emoji = getNumberEmoji(num);
+                return `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 hover:border-gold-500/60 transition-colors group">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="text-base leading-none">${emoji}</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-navy-900">Posting #${num}</span>
+                        </div>
+                        ${reportState.postings.length > 1 ? `
+                        <button type="button" onclick="removePostingSlot(${idx})" title="Padam slot ini"
+                            class="text-slate-400 hover:text-rose-600 p-1 rounded-lg hover:bg-rose-50 transition-colors">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                        ` : ''}
+                    </div>
+                    <div class="space-y-2">
+                        <!-- Row 1: Tajuk / Nama Hartanah -->
+                        <div>
+                            <input type="text"
+                                value="${escapeHtml(item.title)}"
+                                oninput="updatePostingField(${idx}, 'title', this.value)"
+                                placeholder="Tajuk Posting / Nama Hartanah"
+                                class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500">
+                        </div>
+
+                        <!-- Row 2: Platform (Above Link Row) -->
+                        <div class="relative">
+                            <input type="text"
+                                list="platform-presets"
+                                value="${escapeHtml(item.platform || '')}"
+                                oninput="updatePostingField(${idx}, 'platform', this.value)"
+                                placeholder="Platform (cth: FB Page, FB Group, Mudah.my, TikTok)"
+                                class="w-full pl-3 pr-8 py-2 rounded-lg bg-white border border-slate-300 text-xs font-medium text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500">
+                            <i data-lucide="layers" class="w-3.5 h-3.5 text-gold-600 absolute right-2.5 top-2.5 pointer-events-none"></i>
+                        </div>
+
+                        <!-- Row 3: Link FB -->
+                        <div class="relative">
+                            <input type="url"
+                                value="${escapeHtml(item.link)}"
+                                oninput="updatePostingField(${idx}, 'link', this.value)"
+                                placeholder="Link FB (https://www.facebook.com/...)"
+                                class="w-full pl-3 pr-8 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500">
+                            <i data-lucide="link" class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2.5 pointer-events-none"></i>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('') + `
+            <datalist id="platform-presets">
+                ${PLATFORM_OPTIONS.map(opt => `<option value="${opt}"></option>`).join('')}
+            </datalist>
+            `;
+
+            lucide.createIcons();
+        }
+
+        // Add a new posting slot
+        function addPostingSlot() {
+            const nextId = reportState.postings.length > 0
+                ? Math.max(...reportState.postings.map(p => p.id)) + 1
+                : 1;
+            reportState.postings.push({ id: nextId, title: '', platform: '', link: '' });
+            saveState();
+            renderPostingsForm();
+            updateAllPreviews();
+        }
+
+        // Remove a posting slot
+        function removePostingSlot(index) {
+            if (reportState.postings.length <= 1) return;
+            reportState.postings.splice(index, 1);
+            saveState();
+            renderPostingsForm();
+            updateAllPreviews();
+        }
+
+        // Update posting field
+        function updatePostingField(index, field, value) {
+            if (reportState.postings[index]) {
+                reportState.postings[index][field] = value;
+                saveState();
+                updateAllPreviews();
+            }
+        }
+
+        // Adjust KPI metric via +/- buttons
+        function adjustMetric(key, delta) {
+            const current = parseInt(reportState.metrics[key], 10) || 0;
+            const next = Math.max(0, current + delta);
+            reportState.metrics[key] = next;
+            document.getElementById(`metric-${key}`).value = next;
+            saveState();
+            updateAllPreviews();
+        }
+
+        // Handle direct numeric input on KPI fields
+        function handleMetricInput(key, val) {
+            const parsed = Math.max(0, parseInt(val, 10) || 0);
+            reportState.metrics[key] = parsed;
+            saveState();
+            updateAllPreviews();
+        }
+
+        // Generate exact WhatsApp formatted string with Platform row above Link row
+        function buildWhatsAppText() {
+            const formattedDate = formatDateDisplay(reportState.date);
+            const name = reportState.agentName.trim() || 'Atie';
+            const activity = reportState.activity.trim();
+
+            let lines = [
+                `🗓️ *LAPORAN AKTIVITI HARIAN STARFIGHTER*`,
+                `📆 ${formattedDate}`,
+                `🤵🏻‍♀️ ${name}`,
+                ``,
+                `🔖Activity`,
+                activity ? `📢 ${activity}` : `📢 `,
+                ``,
+                `📋 *SENARAI POSTING*`,
+                ``
+            ];
+
+            reportState.postings.forEach((item, idx) => {
+                const emoji = getNumberEmoji(idx + 1);
+                const title = item.title.trim();
+                const platform = (item.platform || '').trim();
+                const link = item.link.trim();
+
+                lines.push(title ? `${emoji} ${title}` : `${emoji} `);
+                lines.push(platform ? `📱 Platform : ${platform}` : `📱 Platform : `);
+                lines.push(`Link FB⤵️`);
+                if (link) {
+                    lines.push(link);
+                }
+                lines.push(``);
+                lines.push(``);
+            });
+
+            lines.push(`🆕 New Leads : ${reportState.metrics.leads}`);
+            lines.push(`🏠 Viewing : ${reportState.metrics.viewing}`);
+            lines.push(`🤝 Appointment : ${reportState.metrics.appointment}`);
+            lines.push(`💥 Booking : ${reportState.metrics.booking}`);
+
+            return lines.join('\n');
+        }
+
+        // Update both WhatsApp preview and A4 PDF card preview
+        function updateAllPreviews() {
+            // 1. Update WhatsApp Preview
+            const waText = buildWhatsAppText();
+            document.getElementById('whatsapp-preview-box').textContent = waText;
+            document.getElementById('whatsapp-share-link').href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+
+            // 2. Update PDF Card Header & KPIs
+            const formattedDate = formatDateDisplay(reportState.date);
+            const name = reportState.agentName.trim() || 'Atie';
+            const tag = reportState.agentTag.trim();
+            const activity = reportState.activity.trim();
+
+            document.getElementById('pdf-date-display').textContent = formattedDate;
+            document.getElementById('pdf-agent-display').textContent = name;
+            document.getElementById('pdf-footer-agent').textContent = name;
+
+            const tagEl = document.getElementById('pdf-tag-display');
+            if (tag) {
+                tagEl.textContent = tag;
+                tagEl.classList.remove('hidden');
+            } else {
+                tagEl.classList.add('hidden');
+            }
+
+            const activitySubEl = document.getElementById('pdf-activity-subtitle');
+            if (activity) {
+                activitySubEl.textContent = activity;
+                activitySubEl.classList.remove('hidden');
+            } else {
+                activitySubEl.textContent = '';
+                activitySubEl.classList.add('hidden');
+            }
+
+            document.getElementById('pdf-activity-subtitle').textContent = activity;
+
+            document.getElementById('pdf-kpi-leads').textContent = reportState.metrics.leads;
+            document.getElementById('pdf-kpi-viewing').textContent = reportState.metrics.viewing;
+            document.getElementById('pdf-kpi-appointment').textContent = reportState.metrics.appointment;
+            document.getElementById('pdf-kpi-booking').textContent = reportState.metrics.booking;
+
+            // 3. Update PDF Table Rows (Includes Platform column & stacked Platform -> Link cell clarity)
+            const tbody = document.getElementById('pdf-postings-tbody');
+            const filledItems = reportState.postings.filter(p => p.title.trim() || (p.platform || '').trim() || p.link.trim());
+            document.getElementById('pdf-active-count').textContent = `${filledItems.length} / ${reportState.postings.length} Slot Diisi`;
+
+            tbody.innerHTML = reportState.postings.map((item, idx) => {
+                const num = idx + 1;
+                const title = item.title.trim();
+                const platform = (item.platform || '').trim();
+                const link = item.link.trim();
+                const isEmpty = !title && !platform && !link;
+
+                return `
+                <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/60'} ${isEmpty ? 'opacity-50' : ''}">
+                    <td class="py-3 px-3 text-center font-display font-bold text-navy-900">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full ${isEmpty ? 'bg-slate-200 text-slate-500' : 'bg-navy-900 text-gold-400'} text-xs">
+                            ${num}
+                        </span>
+                    </td>
+                    <td class="py-3 px-3.5 font-semibold ${title ? 'text-navy-900' : 'text-slate-400 italic'}">
+                        ${title ? escapeHtml(title) : '—'}
+                    </td>
+                    <td class="py-3 px-3.5">
+                        ${platform
+                            ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-gold-100 text-navy-900 border border-gold-500/40">${escapeHtml(platform)}</span>`
+                            : `<span class="text-slate-400 italic text-xs">—</span>`
+                        }
+                    </td>
+                    <td class="py-3 px-3.5 break-all">
+                        ${link
+                            ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:text-navy-900 underline decoration-gold-500/70 underline-offset-2 text-xs font-medium">${escapeHtml(link)}</a>`
+                            : `<span class="text-slate-400 italic text-xs">—</span>`
+                        }
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        }
+
+        // Copy WhatsApp Text with fallback for iFrame environments
+        function copyWhatsAppText() {
+            const text = buildWhatsAppText();
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('Disalin ke Clipboard!', 'Sedia untuk paste terus ke WhatsApp Group.');
+            } catch (err) {
+                showToast('Gagal Menyalin', 'Sila highlight teks di kotak preview dan salin secara manual.');
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        // Generate and Download A4 PDF using html2pdf.js
+        function downloadPDF() {
+            const element = document.getElementById('pdf-document');
+            const cardBtn = document.getElementById('card-pdf-btn');
+
+            const safeName = (reportState.agentName.trim() || 'Atie').replace(/[^a-zA-Z0-9_-]/g, '_');
+            const safeDate = formatDateFilename(reportState.date);
+            const filename = `Laporan_Aktiviti_Harian_Starfighter_${safeName}_${safeDate}.pdf`;
+
+            // Loading state on button
+            const origCardHTML = cardBtn ? cardBtn.innerHTML : '';
+            if (cardBtn) {
+                cardBtn.disabled = true;
+                cardBtn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i><span>Menjana...</span>`;
+                lucide.createIcons();
+            }
+
+            const opt = {
+                margin:       [10, 10, 10, 10], // mm
+                filename:     filename,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, letterRendering: true, scrollY: 0 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save()
+                .then(() => {
+                    showToast('PDF Berjaya Dijana!', `Fail ${filename} telah dimuat turun.`);
+                })
+                .catch((err) => {
+                    console.error('PDF generation error:', err);
+                    window.print();
+                })
+                .finally(() => {
+                    if (cardBtn) {
+                        cardBtn.disabled = false;
+                        cardBtn.innerHTML = origCardHTML;
+                        lucide.createIcons();
+                    }
+                });
+        }
+
+        // Tab Switcher for Preview Column
+        function switchPreviewTab(mode) {
+            const waSec = document.getElementById('whatsapp-section');
+            const pdfSec = document.getElementById('pdf-section');
+            const tabs = ['both', 'whatsapp', 'pdf'];
+
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === mode) {
+                    btn.className = 'flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all bg-navy-900 text-white shadow-sm';
+                } else {
+                    btn.className = 'flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition-all';
+                }
+            });
+
+            if (mode === 'both') {
+                waSec.classList.remove('hidden');
+                pdfSec.classList.remove('hidden');
+            } else if (mode === 'whatsapp') {
+                waSec.classList.remove('hidden');
+                pdfSec.classList.add('hidden');
+            } else if (mode === 'pdf') {
+                waSec.classList.add('hidden');
+                pdfSec.classList.remove('hidden');
+            }
+        }
+
+        // Toast Notification Controller
+        let toastTimeout;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+
+        // Reset Modal Controls
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function syncInputsFromState() {
+            document.getElementById('reportDate').value = reportState.date;
+            document.getElementById('agentName').value = reportState.agentName;
+            document.getElementById('agentTag').value = reportState.agentTag;
+            document.getElementById('activityText').value = reportState.activity;
+            document.getElementById('metric-leads').value = reportState.metrics.leads;
+            document.getElementById('metric-viewing').value = reportState.metrics.viewing;
+            document.getElementById('metric-appointment').value = reportState.metrics.appointment;
+            document.getElementById('metric-booking').value = reportState.metrics.booking;
+        }
+
+        function clearAllFields() {
+            const todayISO = new Date().toISOString().split('T')[0];
+            reportState = {
+                date: todayISO,
+                agentName: 'Atie',
+                agentTag: 'Starfighter Team • Real Estate Negotiator',
+                activity: '',
+                postings: [
+                    { id: 1, title: '', platform: '', link: '' },
+                    { id: 2, title: '', platform: '', link: '' },
+                    { id: 3, title: '', platform: '', link: '' },
+                    { id: 4, title: '', platform: '', link: '' },
+                    { id: 5, title: '', platform: '', link: '' }
+                ],
+                metrics: { leads: 0, viewing: 0, appointment: 0, booking: 0 }
+            };
+            saveState();
+            syncInputsFromState();
+            renderPostingsForm();
+            updateAllPreviews();
+            closeResetModal();
+            showToast('Borang Dikosongkan', 'Semua slot SENARAI POSTING dan KPI ditetapkan semula.');
+        }
+
+        function restoreDefaultTemplate() {
+            reportState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            saveState();
+            syncInputsFromState();
+            renderPostingsForm();
+            updateAllPreviews();
+            closeResetModal();
+            showToast('Template Dipulihkan', 'Template asal Starfighter telah dimuatkan semula.');
+        }
+
+        // Logo Handling: Load 'Logo Starfighter.jpeg' with clean fallback to Starfighter SVG emblem
+        function applyLogoSource(src) {
+            const headerImg = document.getElementById('header-logo-img');
+            const headerSvg = document.getElementById('header-logo-svg');
+            const pdfImg = document.getElementById('pdf-logo-img');
+            const pdfSvg = document.getElementById('pdf-logo-svg');
+
+            if (!src) return;
+
+            headerImg.onload = () => {
+                headerImg.classList.remove('hidden');
+                headerSvg.classList.add('hidden');
+            };
+            headerImg.onerror = () => {
+                headerImg.classList.add('hidden');
+                headerSvg.classList.remove('hidden');
+            };
+
+            pdfImg.onload = () => {
+                pdfImg.classList.remove('hidden');
+                pdfSvg.classList.add('hidden');
+            };
+            pdfImg.onerror = () => {
+                pdfImg.classList.add('hidden');
+                pdfSvg.classList.remove('hidden');
+            };
+
+            headerImg.src = src;
+            pdfImg.src = src;
+        }
+
+        function initLogo() {
+            applyLogoSource('Logo Starfighter.jpeg');
+        }
+
+        function restoreDefaultTemplate() {
+            reportState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            saveState();
+            syncInputsFromState();
+            renderPostingsForm();
+            updateAllPreviews();
+            closeResetModal();
+            showToast('Contoh Dipulihkan', 'Data contoh asal Atie telah dimuatkan semula.');
+        }
+
+        // Bind top form input listeners
+        function initEventListeners() {
+            document.getElementById('reportDate').addEventListener('input', (e) => {
+                reportState.date = e.target.value;
+                saveState();
+                updateAllPreviews();
+            });
+
+            document.getElementById('agentName').addEventListener('input', (e) => {
+                reportState.agentName = e.target.value;
+                saveState();
+                updateAllPreviews();
+            });
+
+            document.getElementById('agentTag').addEventListener('input', (e) => {
+                reportState.agentTag = e.target.value;
+                saveState();
+                updateAllPreviews();
+            });
+
+            document.getElementById('activityText').addEventListener('input', (e) => {
+                reportState.activity = e.target.value;
+                saveState();
+                updateAllPreviews();
+            });
+        }
+
+        // ==========================================
+        // PAGE SWITCHER & MALAYSIA LOAN CALCULATOR
+        // ==========================================
+        function switchMainPage(page) {
+            const pageReport = document.getElementById('page-report');
+            const pageCalc = document.getElementById('page-calculator');
+            const navReport = document.getElementById('nav-page-report');
+            const navCalc = document.getElementById('nav-page-calculator');
+            const resetBtn = document.getElementById('header-reset-btn');
+
+            const activeClass = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-navy-950 shadow-md transition-all';
+            const inactiveClass = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900/80 text-slate-300 hover:text-white hover:bg-navy-800 border border-slate-700/70 transition-all';
+
+            if (page === 'calculator') {
+                pageReport.classList.add('hidden');
+                pageCalc.classList.remove('hidden');
+                resetBtn.classList.add('hidden');
+
+                navCalc.className = activeClass;
+                navReport.className = inactiveClass;
+                calculateMalaysiaLoan();
+            } else {
+                pageCalc.classList.add('hidden');
+                pageReport.classList.remove('hidden');
+                resetBtn.classList.remove('hidden');
+
+                navReport.className = activeClass;
+                navCalc.className = inactiveClass;
+            }
+            lucide.createIcons();
+        }
+
+        function formatMYR(amount) {
+            return 'RM ' + Math.round(amount).toLocaleString('en-MY');
+        }
+
+        function syncDownpaymentFromMargin() {
+            const price = parseFloat(document.getElementById('calc-price').value) || 0;
+            const margin = parseFloat(document.getElementById('calc-margin').value) || 90;
+            document.getElementById('calc-margin-badge').textContent = margin + '%';
+
+            const deposit = Math.max(0, price * ((100 - margin) / 100));
+            document.getElementById('calc-downpayment').value = Math.round(deposit);
+        }
+
+        // Malaysian Legal Fee (Solicitors' Remuneration Order 2023)
+        function estimateMalaysiaLegalFee(amount) {
+            if (amount <= 0) return 0;
+            let fee = 0;
+            if (amount <= 500000) {
+                fee = amount * 0.0125;
+            } else if (amount <= 7500000) {
+                fee = (500000 * 0.0125) + ((amount - 500000) * 0.01);
+            } else {
+                fee = (500000 * 0.0125) + (7000000 * 0.01) + ((amount - 7500000) * 0.0085);
+            }
+            return Math.max(500, fee);
+        }
+
+        // Malaysian MOT Stamp Duty (Tiered: 1% first 100k, 2% next 400k, 3% next 500k, 4% > 1M)
+        function estimateMalaysiaMOTStampDuty(price, isFirstHome) {
+            if (price <= 0) return 0;
+            if (isFirstHome && price <= 500000) return 0; // First-time homebuyer exemption up to RM500k
+
+            let duty = 0;
+            if (price <= 100000) {
+                duty = price * 0.01;
+            } else if (price <= 500000) {
+                duty = (100000 * 0.01) + ((price - 100000) * 0.02);
+            } else if (price <= 1000000) {
+                duty = (100000 * 0.01) + (400000 * 0.02) + ((price - 500000) * 0.03);
+            } else {
+                duty = (100000 * 0.01) + (400000 * 0.02) + (500000 * 0.03) + ((price - 1000000) * 0.04);
+            }
+            return duty;
+        }
+
+        let currentLoanWhatsAppText = '';
+
+        function calculateMalaysiaLoan() {
+            const propName = (document.getElementById('calc-property-name').value || '').trim();
+            const price = Math.max(0, parseFloat(document.getElementById('calc-price').value) || 0);
+            const deposit = Math.max(0, parseFloat(document.getElementById('calc-downpayment').value) || 0);
+            const rate = Math.max(0.1, parseFloat(document.getElementById('calc-rate').value) || 4.0);
+            const tenureYears = Math.max(1, parseInt(document.getElementById('calc-tenure').value, 10) || 35);
+            const isFirstHome = document.getElementById('calc-first-home').checked;
+
+            const netIncome = Math.max(0, parseFloat(document.getElementById('calc-net-income').value) || 0);
+            const commitments = Math.max(0, parseFloat(document.getElementById('calc-commitments').value) || 0);
+            const dsrLimit = Math.max(10, parseFloat(document.getElementById('calc-dsr-limit').value) || 70);
+
+            const principal = Math.max(0, price - deposit);
+            const monthlyRate = (rate / 100) / 12;
+            const totalMonths = tenureYears * 12;
+
+            // Standard Reducing Balance Formula: M = P [ r(1+r)^n ] / [ (1+r)^n - 1 ]
+            let monthlyPayment = 0;
+            if (principal > 0) {
+                const factor = Math.pow(1 + monthlyRate, totalMonths);
+                monthlyPayment = principal * ((monthlyRate * factor) / (factor - 1));
+            }
+
+            const totalPayable = monthlyPayment * totalMonths;
+            const totalInterest = Math.max(0, totalPayable - principal);
+
+            // Minimum Recommended Net Salary based on user's existing commitments & DSR limit
+            const minSalary = ((monthlyPayment + commitments) / (dsrLimit / 100));
+
+            // DSR Calculation
+            const totalNewCommitment = commitments + monthlyPayment;
+            const dsrPercent = netIncome > 0 ? (totalNewCommitment / netIncome) * 100 : 100;
+
+            // Entry Costs (SPA Legal + Loan Legal + MOT Stamp Duty + Loan Agreement Stamp Duty 0.5%)
+            const spaLegal = estimateMalaysiaLegalFee(price);
+            const loanLegal = estimateMalaysiaLegalFee(principal);
+            const totalLegal = spaLegal + loanLegal;
+
+            const motStamp = estimateMalaysiaMOTStampDuty(price, isFirstHome);
+            const loanStamp = (isFirstHome && price <= 500000) ? 0 : (principal * 0.005);
+            const totalStamp = motStamp + loanStamp;
+            const totalCashRequired = deposit + totalLegal + totalStamp;
+
+            // Update UI Elements
+            document.getElementById('calc-loan-amount-badge').textContent = `Jumlah Pinjaman: ${formatMYR(principal)}`;
+            document.getElementById('calc-monthly-payment').textContent = formatMYR(monthlyPayment);
+            document.getElementById('calc-min-salary').textContent = `${formatMYR(minSalary)} / bln`;
+
+            document.getElementById('calc-res-principal').textContent = formatMYR(principal);
+            document.getElementById('calc-res-interest').textContent = formatMYR(totalInterest);
+            document.getElementById('calc-res-total').textContent = formatMYR(totalPayable);
+
+            // Update DSR UI
+            const badge = document.getElementById('calc-dsr-status-badge');
+            const bar = document.getElementById('calc-dsr-bar');
+            const advice = document.getElementById('calc-dsr-advice');
+            const clampedBar = Math.min(100, Math.max(0, dsrPercent));
+            bar.style.width = `${clampedBar}%`;
+
+            if (netIncome <= 0) {
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
+                badge.textContent = 'SILA ISI GAJI';
+                bar.className = 'h-full bg-slate-400 transition-all duration-300';
+                advice.textContent = 'Masukkan gaji bersih bulanan pembeli untuk menyemak kelayakan DSR.';
+            } else if (dsrPercent <= dsrLimit) {
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700';
+                badge.textContent = `LAYAK (${dsrPercent.toFixed(1)}%)`;
+                bar.className = 'h-full bg-emerald-500 transition-all duration-300';
+                advice.textContent = `Nisbah hutang (${dsrPercent.toFixed(1)}%) berada di bawah had maksimum bank (${dsrLimit}%). Permohonan mempunyai peluang kelulusan yang baik.`;
+            } else {
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700';
+                badge.textContent = `MELEBIHI HAD (${dsrPercent.toFixed(1)}%)`;
+                bar.className = 'h-full bg-rose-500 transition-all duration-300';
+                advice.textContent = `DSR melebihi had ${dsrLimit}%. Cadangan: gabung pendapatan (joint loan) dengan pasangan atau kurangkan komitmen sedia ada.`;
+            }
+
+            document.getElementById('calc-total-commitment').textContent = `${formatMYR(totalNewCommitment)} / bln`;
+
+            // Update Cash Entry Costs UI
+            document.getElementById('calc-cost-deposit').textContent = formatMYR(deposit);
+            document.getElementById('calc-cost-legal').textContent = formatMYR(totalLegal);
+            document.getElementById('calc-cost-stamp').textContent = totalStamp === 0
+                ? 'RM 0 (Pengecualian Rumah Pertama)'
+                : formatMYR(totalStamp);
+            document.getElementById('calc-total-cash').textContent = formatMYR(totalCashRequired);
+
+            // Build Prospect WhatsApp Summary
+            const agentName = (reportState.agentName || 'Atie').trim();
+            const waLines = [
+                `🏠 *ANGGARAN PINJAMAN HARTANAH (STARFIGHTER)*`,
+                propName ? `📍 Hartanah : *${propName}*` : null,
+                `💰 Harga Hartanah : ${formatMYR(price)}`,
+                `💵 Deposit : ${formatMYR(deposit)}`,
+                `🏦 Jumlah Pinjaman : ${formatMYR(principal)}`,
+                `📈 Kadar Faedah : ${rate.toFixed(2)}% p.a. (${tenureYears} Tahun)`,
+                ``,
+                `✅ *Anggaran Bulanan : ${formatMYR(monthlyPayment)} / bulan*`,
+                `💼 Gaji Bersih Disyorkan : ${formatMYR(minSalary)} / bulan`,
+                `🧾 Anggaran Kos Masuk (Deposit + Guaman/Setem) : ${formatMYR(totalCashRequired)}`,
+                ``,
+                `Sebarang pertanyaan atau semakan kelayakan percuma, hubungi *${agentName} (Starfighter Team)* 🤝`
+            ].filter(Boolean);
+
+            currentLoanWhatsAppText = waLines.join('\n');
+            document.getElementById('calc-whatsapp-preview').textContent = currentLoanWhatsAppText;
+            document.getElementById('calc-whatsapp-link').href = `https://wa.me/?text=${encodeURIComponent(currentLoanWhatsAppText)}`;
+        }
+
+        function copyLoanSummaryText() {
+            const textArea = document.createElement('textarea');
+            textArea.value = currentLoanWhatsAppText;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('Kiraan Disalin!', 'Ringkasan ansuran pinjaman sedia dihantar kepada prospek.');
+            } catch (err) {
+                showToast('Gagal Menyalin', 'Sila salin teks secara manual.');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // Initialize App on Window Load
+        window.addEventListener('DOMContentLoaded', () => {
+            initLogo();
+            loadState();
+            syncInputsFromState();
+            renderPostingsForm();
+            updateAllPreviews();
+            initEventListeners();
+            calculateMalaysiaLoan();
+            lucide.createIcons();
+
+            // Set live timestamp on WhatsApp preview bubble
+            const now = new Date();
+            document.getElementById('wa-timestamp').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        });
+    </script>
+</body>
+</html>
